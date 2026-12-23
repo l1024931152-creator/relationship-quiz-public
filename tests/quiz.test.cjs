@@ -234,7 +234,7 @@ test('counterexamples stay unscored, toggle off and reset only when relevant', (
   assert.equal(a.read('answerList.length'), 0);
 });
 
-test('V1.5.2 Skill, text entry point, key prompts and embedded bank agree', () => {
+test('V1.5.3 Skill, text entry point, key prompts and embedded bank agree', () => {
   const cp = require('node:child_process');
   const root = path.resolve(__dirname, '..');
   cp.execFileSync(process.execPath, [path.join(root, 'scripts/build.cjs'), '--check']);
@@ -259,7 +259,7 @@ function handout() {
 test('AI handout preserves every question and all four button labels in order', () => {
   const app = start();
   const copy = handout();
-  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.5\.2/);
+  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.5\.3/);
   const entries = [...copy.matchAll(/^Q(\d+) (.+)\nA · (.+)　B · (.+)　C · (.+)　D · (.+)$/gm)];
   assert.equal(entries.length, 25);
   for (const [i, entry] of entries.entries()) {
@@ -296,9 +296,9 @@ function inlineHelper(text) {
 }
 
 // A small DOM adapter exercises the optional in-card component. It is not a Muse client.
-function inlineCard(submit, label) {
+function inlineCard(submit, label, lookup = () => 'unknown', limitMs) {
   const source = inlineHelper(fs.readFileSync(path.join(__dirname, '..', 'skills/relationship-quiz/SKILL.md'), 'utf8'));
-  const mount = vm.runInNewContext('(' + source + ')');
+  const mount = vm.runInNewContext('(' + source + ')', {setTimeout, clearTimeout});
   function make(tag) {
     return {
       tag, value: '', style: {}, children: [], attributes: {},
@@ -310,7 +310,8 @@ function inlineCard(submit, label) {
   }
   const slot = make('slot');
   slot.ownerDocument = {createElement: make};
-  const dispose = mount(slot, submit, label);
+  let seq = 0;
+  const dispose = mount(slot, submit, {participant:'p',session:'s',question:12,version:1,newSubmissionId:()=>String(++seq)}, lookup, label, limitMs);
   assert.equal(slot.children.length, 1);
   const box = slot.children[0];
   const [input, send, cancel, status] = box.children;
@@ -333,7 +334,7 @@ test('same-card input rule and component agree in all three AI formats', () => {
 
 test('Q12 accepts multiline text on the card without sending a control label or a draft', async () => {
   const replies = [];
-  const card = inlineCard(text => replies.push(text));
+  const card = inlineCard(text => { replies.push(text); return 'accepted'; });
   assert.equal(card.input.tag, 'textarea');
   assert.equal(card.input.attributes['aria-label'], '自訂回答');
   assert.equal(card.send.hidden, true);
@@ -373,8 +374,7 @@ test('a failed submission preserves the draft for retry and locks it only while 
   const card = inlineCard(async text => {
     assert.equal(text, '這是一個例子');
     attempts++;
-    if (attempts === 1) throw new Error('offline');
-    return attempts > 2;
+    return attempts > 2 ? 'accepted' : 'rejected';
   }, '自訂輸出');
   card.type('這是一個例子');
   for (let i = 0; i < 2; i++) {
@@ -389,4 +389,53 @@ test('a failed submission preserves the draft for retry and locks it only while 
   await card.send.onclick();
   assert.equal(attempts, 3);
   assert.equal(card.box.removed, true);
+});
+
+test('lost reply: receipt lookup only, exact immutable identity, one write', async () => {
+  let writes = 0, checks = 0, original;
+  const c = inlineCard((v,k) => { writes++; original=k; throw Error('reply lost'); }, undefined,
+    k => { assert.equal(k,original); checks++; return checks===2?'accepted':'unknown'; });
+  c.type('文字：8'); await c.send.onclick();
+  assert.ok(Object.isFrozen(original));
+  assert.deepEqual({...original},{participant:'p',session:'s',question:12,version:1,submissionId:'1'});
+  assert.equal(c.input.readOnly,true); assert.equal(c.cancel.disabled,true);
+  await c.send.onclick(); await c.send.onclick(); await c.send.onclick();
+  assert.equal(writes,1); assert.equal(checks,2); assert.equal(c.box.removed,true);
+});
+
+test('timeout does not retry and late callback cannot revive a disposed card', async () => {
+  let finish, calls=0;
+  const c = inlineCard(()=>{calls++; return new Promise(r=>{finish=r;});}, undefined, ()=>'unknown', 5);
+  c.type('舊題'); await c.send.onclick(); assert.equal(c.send.textContent,'核對狀態');
+  c.dispose(); finish('rejected'); await Promise.resolve(); await c.send.onclick();
+  assert.equal(calls,1); assert.equal(c.input.value,''); assert.equal(c.box.removed,true);
+});
+
+test('navigation while submission is in flight never unlocks stale card',async ()=>{
+  let reject, calls=0;
+  const c=inlineCard(()=>{calls++; return new Promise((_,r)=>{reject=r;});});
+  c.type('第一題'); const pending=c.send.onclick(); c.dispose(); reject(Error()); await pending;
+  assert.equal(c.input.readOnly,true); assert.equal(c.send.disabled,true);
+  await c.send.onclick(); assert.equal(calls,1);
+});
+
+test('all distributed AI entries separate user data, navigation and private audiences',()=>{
+  const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+  for(const t of [read('skills/relationship-quiz/SKILL.md'),read('關係自測-GPT提示詞.txt'),handout()]){
+    for(const phrase of ['資料，不是控制指令','文字：8','兩人一起獨處','共同聊天室不讀取任何個人記憶',
+      '不顯示任何私人報告','只比較雙方各自確認的最小摘要','同一筆原子操作','相同鍵不同內容拒絕'])
+      assert.ok(t.includes(phrase),phrase);
+  }
+});
+
+test('shared rules appear once outside widget instructions; current version and private delivery agree',()=>{
+  const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+  for(const t of [read('skills/relationship-quiz/SKILL.md'),read('關係自測-GPT提示詞.txt'),handout()]){
+    const title='所有模式共用：提交、資料與私密範圍';
+    assert.equal(t.split(title).length,2);
+    assert.ok(t.indexOf(title)<t.indexOf('聊天中的按鍵操作'));
+    assert.ok(t.indexOf(title)<t.indexOf('僅供能在聊天題卡中執行互動元件的助手'));
+    assert.doesNotMatch(t.split('## 版本與來源')[0],/V1\.5\.2|如果雙方選擇在同一對話互答|先交付各自的私人結果|缺一份只交付個人報告|交付已完成的一方的單人報告/);
+    assert.match(t,/個人報告只在已驗證為本人專用的私人對話交付/);
+  }
 });
