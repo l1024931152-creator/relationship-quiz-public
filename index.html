@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14121d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>關係自測 · 25 題</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #14121d; --text: #f9f6ff; --soft: #b8b2ca; --accent: #d2b9ff;
+  --card: #242131; --rule: #3c374d; --lavender: #b398f8;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+* {box-sizing: border-box}
+body {margin: 0; color: var(--text); background: var(--bg) radial-gradient(ellipse at 80% 0%, #2d2346, transparent 440px) no-repeat; min-height: 100vh; min-height: 100svh}
+main {max-width: 592px; margin: auto; padding: max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header, .row, .line, .nav, .label, .privacy {display: flex; align-items: center; justify-content: space-between; gap: 10px}
+.label {justify-content: start; font-size: 16px; font-weight: 650; letter-spacing: .05em}
+.logo {width: 32px; height: 30px}
+#count {color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums}
+#count b {color: var(--text); font-size: 18px; margin-right: 4px}
+#progress {display: flex; gap: 5px; margin-top: 16px}
+.track {display: block; height: 5px; border-radius: 12px; background: #443f54; overflow: hidden; flex: 1}
+.fill {display: block; background: var(--lavender); height: 100%; border-radius: inherit}
+.stage {position: relative; display: flex; align-items: center; min-height: 78px; margin-top: 15px; gap: 10px; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .05em}
+.stage span {font-family: ui-monospace, monospace; font-weight: 400}
+.stage svg {width: 90px; margin-left: auto; flex: none}
+h1 {font-size: clamp(21px,5.8vw,28px); line-height: 1.5; margin: 6px 0 26px; letter-spacing: .01em; text-wrap: pretty}
+h1:focus {outline: none}
+button {font: inherit; border: 0; background: none; color: var(--text); min-height: 48px; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent}
+button, summary {border-radius: 8px}
+button:focus-visible, summary:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px}
+.options {display: grid; gap: 12px}
+.choice {width: 100%; display: flex; align-items: center; gap: 14px; border: 1px solid var(--rule); background: var(--card); border-radius: 16px; padding: 14px 16px; min-height: 66px; text-align: left; font-size: 17px; line-height: 1.5}
+.key {display: grid; place-items: center; border-radius: 10px; font-size: 15px; font-weight: 600; background: #393248; color: var(--accent); width: 36px; height: 36px; flex-shrink: 0}
+.choice.selected, .choice:active {background: #3b2f55; border-color: var(--lavender)}
+.choice.selected .key {color: #20162f; background: var(--accent)}
+.selected::after {content: "✓"; margin-left: auto; color: var(--accent)}
+@media (hover: hover) {.choice:hover {border-color: var(--lavender)} .nav button:hover:not(:disabled) {color: white}}
+.nav {margin-top: 16px; font-size: 15px}
+.nav button {color: var(--accent); min-width: 76px}
+.nav button:first-child {text-align: left}
+.nav button:last-child {text-align: right}
+button:disabled {opacity: .38; cursor: default}
+.privacy {justify-content: center; color: var(--soft); font-size: 13px; margin: 22px 0 0; gap: 6px; line-height: 1.65}
+.privacy svg {flex-shrink: 0}
+.caption, .result p, .info {font-size: 14px; line-height: 1.75; color: var(--soft)}
+.caption {margin: -14px 0 18px}
+.result {padding: 18px; background: var(--card); border: 1px solid var(--rule); margin-top: 12px; border-radius: 18px}
+h2 {margin: 0; font-size: 17px; line-height: 1.5}
+.score {font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; font-size: 14px}
+.result .track {margin: 13px 0}
+.result p {margin: 10px 0 0; color: #dcd7eb}
+details {margin: 18px 0; border-bottom: 1px solid var(--rule); padding-bottom: 8px}
+summary {cursor: pointer; padding: 12px 0; color: var(--accent)}
+.review {width: 100%; padding: 12px 4px; display: block; border-top: 1px solid var(--rule); text-align: left; line-height: 1.6; font-size: 14px; border-radius: 0}
+.review span {display: block; color: var(--accent); margin-top: 5px}
+.restart {color: #20172f; background: var(--accent); width: 100%; border-radius: 14px; font-weight: 650; min-height: 52px}
+@media (max-height: 720px), (max-width: 350px) {
+  main {padding-top: max(14px,env(safe-area-inset-top))}
+  .stage {min-height: 50px; margin-top: 10px}
+  .stage svg {width: 66px}
+  .choice {min-height: 56px; padding: 10px 12px; font-size: 16px}
+  .options {gap: 9px}
+  h1 {margin-bottom: 18px}
+  .privacy, .nav {margin-top: 8px}
+}
+@media (min-width: 700px) {main {padding-top: 6vh} .stage {margin-top: 34px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="label">
+      <svg class="logo" viewBox="0 0 36 32" fill="none" stroke-width="2.5" aria-hidden="true">
+        <circle cx="12.5" cy="16" r="10.5" stroke="#c4a7fa"/><circle cx="23.5" cy="16" r="10.5" stroke="#f3dadd"/>
+      </svg>關係自測
+    </div>
+    <div id="count"></div>
+  </header>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="stage"><span id="stageNum"></span><div id="stageName"></div>
+    <svg viewBox="0 0 110 78" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="orb" x1=".15" x2=".9" y1=".12" y2=".86">
+          <stop stop-color="#f9ded9"/><stop offset=".52" stop-color="#c8acfa"/><stop offset="1" stop-color="#7c63ad"/>
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-23 55 39)">
+        <ellipse cx="55" cy="39" rx="52" ry="12" stroke="#a48ac8"/>
+        <circle cx="55" cy="39" r="25" fill="url(#orb)"/>
+        <path d="M3 39a52 12 0 0 0 104 0" stroke="#f4e4ff" stroke-width="1.4"/>
+        <circle cx="88" cy="48.4" r="3.3" fill="#f8c7d9"/>
+      </g>
+      <path d="M15 13v10m-5-5h10M92 57v7m-3.5-3.5h7" stroke="#f6e6ff" stroke-linecap="round"/>
+      <circle cx="75" cy="8" r="1.6" fill="#f6e6ff"/>
+    </svg>
+  </div>
+  <noscript>請在開啟 JavaScript 的瀏覽器中使用測驗。</noscript>
+  <section id="panel"></section>
+  <footer class="privacy">
+    <svg width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="2" y="7" width="12" height="9" rx="2"/><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M8 10v3"/>
+    </svg>答案只留在本頁，重新整理即清除
+  </footer>
+</main>
+<script>
+'use strict';
+const questions = [
+  ['如果你和她永遠無法發生性關係，你還願意和她交往嗎？', '完全願意', '願意，但有所遺憾', '需要重新考慮', '完全不願意'],
+  ['如果她的外貌變得不再符合你的審美，你還會喜歡她嗎？', '基本不受影響', '依然喜歡，但有所影響', '喜歡程度明顯下降', '大概率失去興趣'],
+  ['如果她變成男性，保留所有性格和思想，你願意和他成為什麼關係？', '一輩子的摯友', '經常聯絡的朋友', '普通朋友', '不想認識'],
+  ['如果獨處三天，不能有任何肢體接觸，你會覺得如何？', '依然非常享受', '愉快，但略有遺憾', '容易感到無聊', '沒有相處的必要'],
+  ['如果有外貌和生理吸引力更強的人主動追求你，你會怎麼選？', '毫不動搖', '會心動，但依然選她', '重新比較雙方條件', '傾向選擇新的人'],
+  ['你有心事時，會主動找她傾訴嗎？', '她是我第一個想到的人', '大部分時候會', '偶爾會', '基本不會'],
+  ['你們能深入交流彼此的世界觀、人生觀和價值觀嗎？', '經常，且很享受', '可以，偶爾有分歧', '很少深入交流', '幾乎無法交流'],
+  ['與她相處時，你能展現真實的自己嗎？', '完全可以', '大部分可以', '需要隱藏很多東西', '經常需要偽裝'],
+  ['當你情緒低落時，她通常會讓你感覺如何？', '被理解，也更有力量', '得到一定安慰', '沒有明顯變化', '更加疲憊'],
+  ['如果沒有約會活動，只是坐著聊天，你會期待嗎？', '非常期待', '比較期待', '無所謂', '不太願意'],
+  ['認識她之後，你的整體生活品質有什麼變化？', '明顯提升', '略有提升', '基本不變', '明顯下降'],
+  ['你們在金錢和消費方面的相處如何？', '彼此尊重，安排合理', '偶爾有分歧但能協調', '經常需要一方妥協', '長期造成負擔或衝突'],
+  ['她是否曾讓你接觸新的知識、觀點或生活方式？', '經常，而且很有啟發', '偶爾有所啟發', '很少', '幾乎沒有'],
+  ['當你投入工作或個人成長時，她通常如何反應？', '積極支持並提供幫助', '尊重我的安排', '偶爾干擾', '經常阻礙'],
+  ['遇到現實困難時，你們通常如何處理？', '共同分析並承擔', '可以協商分工', '主要靠一方解決', '互相指責或逃避'],
+  ['如果今天第一次認識她，並且已經知道她所有的優缺點，你還會追求她嗎？', '一定會', '大概率會', '不確定', '不會'],
+  ['如果過去投入的時間、金錢和精力都能拿回來，你還想繼續嗎？', '依然想繼續', '大概率想繼續', '會重新考慮', '傾向離開'],
+  ['如果你完全不害怕孤獨，你還會選擇她嗎？', '一定會', '大概率會', '不確定', '大概率不會'],
+  ['如果分開，你最捨不得的是什麼？', '她獨特的人格與思想', '彼此的陪伴和默契', '已經習慣的生活', '過去付出的成本'],
+  ['如果沒有任何人知道你們的關係，你還會想維持它嗎？', '完全願意', '大概率願意', '需要考慮', '不太願意'],
+  ['如果她未來十年都維持現狀，你願意和她共度這十年嗎？', '非常願意', '基本願意', '需要她改變一些重要問題', '無法接受'],
+  ['發生嚴重分歧後，你們能真正解決問題嗎？', '能，且會落實改變', '多數時候可以', '常常只是暫時和好', '反覆出現相同問題'],
+  ['你們對未來的城市、工作、婚姻與家庭安排是否一致？', '高度一致', '有差異但可以協商', '存在重大分歧', '彼此的規劃難以共存'],
+  ['你是否信任她在你不知情的情況下，仍會尊重你們的約定？', '非常信任', '基本信任', '經常懷疑', '完全不信任'],
+  ['如果可以重新選擇一次人生伴侶，你還會選她嗎？', '毫不猶豫', '考慮後仍然會', '需要重新比較', '不會']
+];
+
+const sections = [
+  {
+    name: '生理吸引力', title: '親密接觸以外的吸引力',
+    notes: [
+      '即使親密接觸受限，你仍然期待與她相處。想想哪些日常片段最讓你享受。',
+      '外貌和身體接觸會影響你的選擇。你還喜歡一起做哪些事？',
+      '身體上的吸引力對你很重要。除了這份吸引，你還欣賞她的哪些特質？'
+    ]
+  },
+  {
+    name: '精神與情緒契合', title: '精神與情緒契合',
+    notes: [
+      '你在相處中感到自在，也能從交流中得到支持。可以告訴她哪些回應特別有幫助。',
+      '有時你能得到理解，有時仍有保留。哪一類話題讓你最難開口？',
+      '你較少從對話中感到輕鬆或被理解。想想你需要的是傾聽、安慰，還是一起想辦法。'
+    ]
+  },
+  {
+    name: '現實生活與成長', title: '日常生活與成長',
+    notes: [
+      '你感受到彼此相處帶來的支持。哪些分工值得繼續保持？',
+      '有些日常安排對你有幫助，有些仍需要協調。可以先從一件具體的小事談起。',
+      '你感受到的日常支持有限。花費、時間和分工之中，哪一項最需要重新商量？'
+    ]
+  },
+  {
+    name: '沉沒成本與依賴', title: '放下過往投入後的意願',
+    notes: [
+      '即使放下過往投入，你仍傾向選擇她。今天最讓你願意留下的原因是什麼？',
+      '你對重新選擇這段關係有所猶豫。試著分開看你對她的感受和對熟悉生活的留戀。',
+      '若能重新選擇，你繼續這段關係的意願較低。這些答案無法單獨判定原因。'
+    ]
+  },
+  {
+    name: '長期伴侶適配', title: '長期相處意願',
+    notes: [
+      '你對共同生活較有信心。可以進一步核對彼此期待的生活細節。',
+      '有些長期問題仍未確定。挑一個最在意的未來安排，了解彼此能接受的範圍。',
+      '你對長期相處有較多顧慮。哪些分歧有調整空間，哪些涉及你的底線？'
+    ]
+  }
+];
+
+const PER_SECTION = 5;
+const SKIP = -1;
+const letters = 'ABCD';
+const total = questions.length;
+const answerList = [];
+let index = 0;
+let editing = false;
+const el = id => document.getElementById(id);
+const panel = el('panel');
+
+function scoreSection(values) {
+  const answered = values.filter(v => Number.isInteger(v) && v >= 0 && v < 4);
+  const count = answered.length;
+  if (count < 3) return {count, score: null};
+  const score = answered.reduce((sum, v) => sum + 3 - v, 0);
+  const mean = score / count;
+  return {count, score, max: count * 3, note: mean >= 2.3 ? 0 : mean >= 1.3 ? 1 : 2};
+}
+
+function track(fraction) {
+  return `<span class="track"><span class="fill" style="width:${fraction * 100}%"></span></span>`;
+}
+
+function renderQuestion() {
+  const [question, ...choices] = questions[index];
+  const picked = answerList[index];
+  const options = choices.map((label, i) => `
+    <button class="choice ${picked === i ? 'selected' : ''}" data-answer="${i}"
+      aria-pressed="${picked === i}"><span class="key">${letters[i]}</span>${label}</button>`).join('');
+  const back = editing ? '‹ 返回結果' : '‹ 上一題';
+  const skip = index + 1 === total && !editing ? '跳過並看結果' : '跳過此題';
+  panel.innerHTML = `
+    <h1 tabindex="-1" aria-label="第 ${index + 1} 題，${question}">${question}</h1>
+    <div class="options">${options}</div>
+    <nav class="nav" aria-label="切換題目">
+      <button id="back" ${!editing && index === 0 ? 'disabled' : ''}>${back}</button>
+      <button id="skip" data-answer="-1">${picked === SKIP ? '已跳過 · ' : ''}${skip} ›</button>
+    </nav>`;
+}
+
+function renderReport() {
+  const answered = answerList.filter(v => v !== SKIP).length;
+  const results = sections.map(({title, notes}, i) => {
+    const start = i * PER_SECTION;
+    const {count, score, max, note} = scoreSection(answerList.slice(start, start + PER_SECTION));
+    const missing = score === null;
+    const value = missing ? '資料不足' : `${score} / ${max}`;
+    const comment = missing ? `只回答了 ${count} 題，至少回答 3 題才能顯示這項結果。` : notes[note];
+    return `<article class="result">
+      <div class="line"><h2>${title}</h2><span class="score">${value}</span></div>
+      ${missing ? '' : track(score / max)}
+      <p>${comment}</p></article>`;
+  }).join('');
+  const review = questions.map(([q, ...choices], i) => {
+    const v = answerList[i];
+    const label = v === SKIP ? '已跳過' : letters[v] + ' · ' + choices[v];
+    return `<button class="review" data-edit="${i}">${i + 1}. ${q}<span>${label}　›</span></button>`;
+  }).join('');
+  panel.innerHTML = `
+    <h1 tabindex="-1">你的關係自測結果</h1>
+    <p class="caption">已回答 ${answered} 題，跳過 ${total - answered} 題。結果僅供自我反思，無法判定愛的真偽或對方的動機。</p>
+    ${results}
+    <details><summary>檢視或修改答案</summary>${review}</details>
+    <details><summary>分數怎麼看？</summary>
+      <p class="info">A 到 D 依序計 3、2、1、0 分。跳過的題目不計入分數或滿分。每組至少回答 3 題才顯示分數。</p>
+      <p class="info">每組分數只描述這個面向的回答傾向。這份自評未經心理量表驗證，各組不相加，也沒有及格線。</p>
+    </details>
+    <button class="restart" id="restart">清除答案，重新測驗</button>`;
+}
+
+function render(focus = true) {
+  const finished = index === total;
+  const stage = Math.floor(index / PER_SECTION);
+  const current = Math.min(index + 1, total);
+  el('count').innerHTML = `<b>${String(current).padStart(2, '0')}</b> / ${total}`;
+  el('progress').innerHTML = sections.map((_, i) =>
+    track(Math.min(1, Math.max(0, (current - i * PER_SECTION) / PER_SECTION)))).join('');
+  el('stageNum').textContent = finished ? '' : String(stage + 1).padStart(2, '0');
+  el('stageName').textContent = finished ? '五個面向' : sections[stage].name;
+  if (finished) renderReport();
+  else renderQuestion();
+  if (focus) {
+    window.scrollTo(0, 0);
+    panel.querySelector('h1').focus({preventScroll: true});
+  }
+}
+
+panel.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.disabled) return;
+  if (button.hasAttribute('data-answer')) {
+    answerList[index] = Number(button.dataset.answer);
+    index = editing ? total : index + 1;
+    editing = false;
+  } else if (button.id === 'back') {
+    index = editing ? total : Math.max(0, index - 1);
+    editing = false;
+  } else if (button.hasAttribute('data-edit')) {
+    index = Number(button.dataset.edit);
+    editing = true;
+  } else if (button.id === 'restart') {
+    if (!window.confirm('確定清除所有答案並重新開始？')) return;
+    answerList.length = 0;
+    index = 0;
+    editing = false;
+  } else return;
+  render();
+});
+render(false);
+</script>
+</body>
+</html>
