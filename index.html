@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14121d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>關係自測 · 25 題</title>
+<title>關係自測 V1.5 · 25 題</title>
 <style>
 :root {
   color-scheme: dark;
@@ -50,15 +50,54 @@ button:disabled {opacity: .38; cursor: default}
 .caption, .result p, .info {font-size: 14px; line-height: 1.75; color: var(--soft)}
 .caption {margin: -14px 0 18px}
 .result {padding: 18px; background: var(--card); border: 1px solid var(--rule); margin-top: 12px; border-radius: 18px}
-h2 {margin: 0; font-size: 17px; line-height: 1.5}
+h2 {margin: 0}
 .score {font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; font-size: 14px}
-.result .track {margin: 13px 0}
-.result p {margin: 10px 0 0; color: #dcd7eb}
+.result p {margin: 6px 0 0; color: #dcd7eb}
 details {margin: 18px 0; border-bottom: 1px solid var(--rule); padding-bottom: 8px}
 summary {cursor: pointer; padding: 12px 0; color: var(--accent)}
 .review {width: 100%; padding: 12px 4px; display: block; border-top: 1px solid var(--rule); text-align: left; line-height: 1.6; font-size: 14px; border-radius: 0}
 .review span {display: block; color: var(--accent); margin-top: 5px}
 .restart {color: #20172f; background: var(--accent); width: 100%; border-radius: 14px; font-weight: 650; min-height: 52px}
+.sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.version {font: 12px ui-monospace, monospace; color: var(--soft); letter-spacing: .03em}
+h2 {font-size: 19px; line-height: 1.5; text-wrap: balance}
+h3 {font-size: 16px; line-height: 1.55; margin: 0}
+h2 span {color: var(--accent); font: 16px ui-monospace, monospace; margin-left: .3em}
+.info {margin: 5px 0 10px}
+.key-list {margin-top: 24px}
+.check {border: 1px solid #534464; padding: 0 16px; background: #2d253b; border-radius: 16px; margin: 10px 0}
+.check summary {position: relative; display: block; list-style: none; padding: 16px 28px 16px 0; font-size: 15px; line-height: 1.5}
+.check summary::-webkit-details-marker {display: none}
+.check summary::after {content: '＋'; right: 0; top: calc(50% - 14px); position: absolute; font-size: 18px}
+.check[open] summary::after {content: '−'}
+.check summary strong {display: block; color: var(--text); font-size: 17px; font-weight: 600; margin-top: 4px}
+.check p {color: #e2dcec; font-size: 15px; line-height: 1.7; margin: 0 0 14px}
+.check .paired {border-left: 2px solid var(--lavender); padding-left: 12px; color: #cfc8dc; font-size: 14px}
+.check .paired b {color: var(--text); font-weight: 550}
+.check .prompt {color: #f7e4ce}
+.reflect {padding: 14px 0; border-top: 1px solid #50445f}
+.reflect p {font-size: 14px; margin-bottom: 10px}
+.reflect .reply {color: #dfcdfc; margin: 10px 0 0}
+.reply:empty {display: none}
+.pills {display: flex; flex-wrap: wrap; gap: 8px}
+.pills button {font-size: 14px; min-height: 44px; padding: 7px 12px; color: #f3e8ff; border: 1px solid #786a91; border-radius: 14px}
+.pills button[aria-pressed="true"] {background: var(--accent); border-color: var(--accent); color: #20172f}
+.pills button[aria-pressed="true"]::before {content: '✓ '; font-weight: 700}
+.change {display: block; font-size: 14px; color: var(--accent); margin: -6px 0 4px; padding: 0 3px}
+.results-heading {margin-top: 28px}
+.muted, .result .muted {color: var(--soft)}
+.result .notice {color: #ebcfad; font-size: 14px}
+.result .track {margin: 10px 0}
+.motive {padding: 20px 2px 0}
+.motive h2 {font-size: 16px; color: var(--accent)}
+.motive p {margin: 7px 0 4px; font-size: 16px; line-height: 1.6}
+.motive span {color: var(--soft); font-size: 14px; line-height: 1.7}
+@media (max-width: 420px) {
+  .stage svg {width: 68px}
+  .check, .result {padding-left: 14px; padding-right: 14px}
+  .pills {gap: 6px}
+  .pills button {padding-left: 9px; padding-right: 9px}
+}
 @media (max-height: 720px), (max-width: 350px) {
   main {padding-top: max(14px,env(safe-area-inset-top))}
   .stage {min-height: 50px; margin-top: 10px}
@@ -77,7 +116,7 @@ summary {cursor: pointer; padding: 12px 0; color: var(--accent)}
     <div class="label">
       <svg class="logo" viewBox="0 0 36 32" fill="none" stroke-width="2.5" aria-hidden="true">
         <circle cx="12.5" cy="16" r="10.5" stroke="#c4a7fa"/><circle cx="23.5" cy="16" r="10.5" stroke="#f3dadd"/>
-      </svg>關係自測
+      </svg>關係自測 <span class="version">V1.5</span>
     </div>
     <div id="count"></div>
   </header>
@@ -109,94 +148,78 @@ summary {cursor: pointer; padding: 12px 0; color: var(--accent)}
 </main>
 <script>
 'use strict';
+// BEGIN QUIZ DATA
 const questions = [
-  ['如果你和她永遠無法發生性關係，你還願意和她交往嗎？', '完全願意', '願意，但有所遺憾', '需要重新考慮', '完全不願意'],
-  ['如果她的外貌變得不再符合你的審美，你還會喜歡她嗎？', '基本不受影響', '依然喜歡，但有所影響', '喜歡程度明顯下降', '大概率失去興趣'],
-  ['如果她變成男性，保留所有性格和思想，你願意和他成為什麼關係？', '一輩子的摯友', '經常聯絡的朋友', '普通朋友', '不想認識'],
-  ['如果獨處三天，不能有任何肢體接觸，你會覺得如何？', '依然非常享受', '愉快，但略有遺憾', '容易感到無聊', '沒有相處的必要'],
-  ['如果有外貌和生理吸引力更強的人主動追求你，你會怎麼選？', '毫不動搖', '會心動，但依然選她', '重新比較雙方條件', '傾向選擇新的人'],
-  ['你有心事時，會主動找她傾訴嗎？', '她是我第一個想到的人', '大部分時候會', '偶爾會', '基本不會'],
-  ['你們能深入交流彼此的世界觀、人生觀和價值觀嗎？', '經常，且很享受', '可以，偶爾有分歧', '很少深入交流', '幾乎無法交流'],
-  ['與她相處時，你能展現真實的自己嗎？', '完全可以', '大部分可以', '需要隱藏很多東西', '經常需要偽裝'],
-  ['當你情緒低落時，她通常會讓你感覺如何？', '被理解，也更有力量', '得到一定安慰', '沒有明顯變化', '更加疲憊'],
-  ['如果沒有約會活動，只是坐著聊天，你會期待嗎？', '非常期待', '比較期待', '無所謂', '不太願意'],
-  ['認識她之後，你的整體生活品質有什麼變化？', '明顯提升', '略有提升', '基本不變', '明顯下降'],
-  ['你們在金錢和消費方面的相處如何？', '彼此尊重，安排合理', '偶爾有分歧但能協調', '經常需要一方妥協', '長期造成負擔或衝突'],
-  ['她是否曾讓你接觸新的知識、觀點或生活方式？', '經常，而且很有啟發', '偶爾有所啟發', '很少', '幾乎沒有'],
-  ['當你投入工作或個人成長時，她通常如何反應？', '積極支持並提供幫助', '尊重我的安排', '偶爾干擾', '經常阻礙'],
-  ['遇到現實困難時，你們通常如何處理？', '共同分析並承擔', '可以協商分工', '主要靠一方解決', '互相指責或逃避'],
-  ['如果今天第一次認識她，並且已經知道她所有的優缺點，你還會追求她嗎？', '一定會', '大概率會', '不確定', '不會'],
-  ['如果過去投入的時間、金錢和精力都能拿回來，你還想繼續嗎？', '依然想繼續', '大概率想繼續', '會重新考慮', '傾向離開'],
-  ['如果你完全不害怕孤獨，你還會選擇她嗎？', '一定會', '大概率會', '不確定', '大概率不會'],
-  ['如果分開，你最捨不得的是什麼？', '她獨特的人格與思想', '彼此的陪伴和默契', '已經習慣的生活', '過去付出的成本'],
-  ['如果沒有任何人知道你們的關係，你還會想維持它嗎？', '完全願意', '大概率願意', '需要考慮', '不太願意'],
-  ['如果她未來十年都維持現狀，你願意和她共度這十年嗎？', '非常願意', '基本願意', '需要她改變一些重要問題', '無法接受'],
-  ['發生嚴重分歧後，你們能真正解決問題嗎？', '能，且會落實改變', '多數時候可以', '常常只是暫時和好', '反覆出現相同問題'],
-  ['你們對未來的城市、工作、婚姻與家庭安排是否一致？', '高度一致', '有差異但可以協商', '存在重大分歧', '彼此的規劃難以共存'],
-  ['你是否信任她在你不知情的情況下，仍會尊重你們的約定？', '非常信任', '基本信任', '經常懷疑', '完全不信任'],
-  ['如果可以重新選擇一次人生伴侶，你還會選她嗎？', '毫不猶豫', '考慮後仍然會', '需要重新比較', '不會']
+  ["如果你和對方永遠無法發生性關係，你還願意和對方交往嗎？","完全願意","願意，但有所遺憾","需要重新考慮","完全不願意"],
+  ["如果對方的外貌變得不再符合你的審美，你還會喜歡對方嗎？","基本不受影響","依然喜歡，但有所影響","喜歡程度明顯下降","大概率失去興趣"],
+  ["如果你們只可能成為朋友，不存在戀愛或性吸引，但對方保留所有性格和思想，你願意和對方成為什麼關係？","一輩子的摯友","經常聯絡的朋友","普通朋友","不想認識"],
+  ["如果獨處三天，不能有任何肢體接觸，你會覺得如何？","依然非常享受","愉快，但略有遺憾","容易感到無聊","沒有相處的必要"],
+  ["如果有外貌和生理吸引力更強的人主動追求你，你會怎麼選？","毫不動搖","會心動，但依然選對方","重新比較雙方條件","傾向選擇新的人"],
+  ["你有心事時，會主動找對方傾訴嗎？","對方是我第一個想到的人","大部分時候會","偶爾會","基本不會"],
+  ["你們能深入交流彼此的世界觀、人生觀和價值觀嗎？","經常，且很享受","可以，偶爾有分歧","很少深入交流","幾乎無法交流"],
+  ["與對方相處時，你能展現真實的自己嗎？","完全可以","大部分可以","需要隱藏很多東西","經常需要偽裝"],
+  ["當你情緒低落時，對方通常會讓你感覺如何？","被理解，也更有力量","得到一定安慰","沒有明顯變化","更加疲憊"],
+  ["如果沒有約會活動，只是坐著聊天，你會期待嗎？","非常期待","比較期待","無所謂","不太願意"],
+  ["認識對方之後，你的整體生活品質有什麼變化？","明顯提升","略有提升","基本不變","明顯下降"],
+  ["你們在金錢和消費方面的相處如何？","彼此尊重，安排合理","偶爾有分歧但能協調","經常需要一方妥協","長期造成負擔或衝突"],
+  ["對方是否曾讓你接觸新的知識、觀點或生活方式？","經常，而且很有啟發","偶爾有所啟發","很少","幾乎沒有"],
+  ["當你投入工作或個人成長時，對方通常如何反應？","積極支持並提供幫助","尊重我的安排","偶爾干擾","經常阻礙"],
+  ["遇到現實困難時，你們通常如何處理？","共同分析並承擔","可以協商分工","主要靠一方解決","互相指責或逃避"],
+  ["如果今天第一次認識對方，並且已經知道對方所有的優缺點，你還會追求對方嗎？","一定會","大概率會","不確定","不會"],
+  ["如果過去投入的時間、金錢和精力都能拿回來，你還想繼續嗎？","依然想繼續","大概率想繼續","會重新考慮","傾向離開"],
+  ["如果你完全不害怕孤獨，你還會選擇對方嗎？","一定會","大概率會","不確定","大概率不會"],
+  ["如果分開，你最捨不得的是什麼？","對方獨特的人格與思想","彼此的陪伴和默契","已經習慣的生活","過去付出的成本"],
+  ["如果沒有任何人知道你們的關係，你還會想維持它嗎？","完全願意","大概率願意","需要考慮","不太願意"],
+  ["如果對方未來十年都維持現狀，你願意和對方共度這十年嗎？","非常願意","基本願意","需要對方改變一些重要問題","無法接受"],
+  ["發生嚴重分歧後，你們能真正解決問題嗎？","能，且會落實改變","多數時候可以","常常只是暫時和好","反覆出現相同問題"],
+  ["你們對未來的城市、工作、婚姻與家庭安排是否一致？","高度一致","有差異但可以協商","存在重大分歧","彼此的規劃難以共存"],
+  ["你是否信任對方在你不知情的情況下，仍會尊重你們的約定？","非常信任","基本信任","經常懷疑","完全不信任"],
+  ["如果可以重新選擇一次人生伴侶，你還會選對方嗎？","毫不猶豫","考慮後仍然會","需要重新比較","不會"]
 ];
+const keyPrompts = {
+  1: ["身體親密的需要","這個假設影響的是你對親密關係的需要，還是對這個人的欣賞，或兩者都有？"],
+  8: ["自在表達","哪些場合讓你較難做自己，有沒有能放鬆表達的時候？"],
+  9: ["情緒支持","低落時收到的回應，有沒有哪次和你平常的感受不同？"],
+  12: ["金錢與分工","最近的分歧主要涉及負擔、分工，還是做決定的方式？"],
+  14: ["個人成長","對方在你投入工作或學習時，有沒有過不同的反應？"],
+  15: ["共擔困難","最近一次克服困難時，彼此實際承擔了什麼？"],
+  16: ["重新認識","今天重新認識對方時，哪件事最影響你的選擇？"],
+  17: ["放下過去投入","假如拿回所有投入，什麼最影響你是否繼續？"],
+  21: ["維持現狀","如果未來維持現狀，你最在意哪件事？"],
+  22: ["衝突修復","過去談過的問題中，有哪些改變真正持續下來？"],
+  23: ["未來規劃","城市、工作、婚姻或家庭安排中，哪一項最需要確認？"],
+  24: ["對約定的信任","最近有哪些守約或失約的事，會讓你重新思考原來的判斷？"],
+  25: ["再次選擇","重新選擇和維持現狀，對你而言有什麼差別？"]
+};
+// END QUIZ DATA
 
 const sections = [
-  {
-    name: '生理吸引力', title: '親密接觸以外的吸引力',
-    notes: [
-      '即使親密接觸受限，你仍然期待與她相處。想想哪些日常片段最讓你享受。',
-      '外貌和身體接觸會影響你的選擇。你還喜歡一起做哪些事？',
-      '身體上的吸引力對你很重要。除了這份吸引，你還欣賞她的哪些特質？'
-    ]
-  },
-  {
-    name: '精神與情緒契合', title: '精神與情緒契合',
-    notes: [
-      '你在相處中感到自在，也能從交流中得到支持。可以告訴她哪些回應特別有幫助。',
-      '有時你能得到理解，有時仍有保留。哪一類話題讓你最難開口？',
-      '你較少從對話中感到輕鬆或被理解。想想你需要的是傾聽、安慰，還是一起想辦法。'
-    ]
-  },
-  {
-    name: '現實生活與成長', title: '日常生活與成長',
-    notes: [
-      '你感受到彼此相處帶來的支持。哪些分工值得繼續保持？',
-      '有些日常安排對你有幫助，有些仍需要協調。可以先從一件具體的小事談起。',
-      '你感受到的日常支持有限。花費、時間和分工之中，哪一項最需要重新商量？'
-    ]
-  },
-  {
-    name: '沉沒成本與依賴', title: '放下過往投入後的意願',
-    notes: [
-      '即使放下過往投入，你仍傾向選擇她。今天最讓你願意留下的原因是什麼？',
-      '你對重新選擇這段關係有所猶豫。試著分開看你對她的感受和對熟悉生活的留戀。',
-      '若能重新選擇，你繼續這段關係的意願較低。這些答案無法單獨判定原因。'
-    ]
-  },
-  {
-    name: '長期伴侶適配', title: '長期相處意願',
-    notes: [
-      '你對共同生活較有信心。可以進一步核對彼此期待的生活細節。',
-      '有些長期問題仍未確定。挑一個最在意的未來安排，了解彼此能接受的範圍。',
-      '你對長期相處有較多顧慮。哪些分歧有調整空間，哪些涉及你的底線？'
-    ]
-  }
+  '親密接觸以外的吸引力', '精神與情緒契合', '日常生活與成長',
+  '放下過往投入後的意願', '長期相處意願'
 ];
-
+const trends = ['較正向', '混合或待協調', '較多顧慮'];
 const PER_SECTION = 5;
 const SKIP = -1;
+const MOTIVE = 19; // One-based question number.
 const letters = 'ABCD';
 const total = questions.length;
 const answerList = [];
+const reflections = new Map();
 let index = 0;
 let editing = false;
 const el = id => document.getElementById(id);
 const panel = el('panel');
+const answered = value => Number.isInteger(value) && value >= 0 && value < 4;
+const escapeText = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function scoreSection(values) {
-  const answered = values.filter(v => Number.isInteger(v) && v >= 0 && v < 4);
-  const count = answered.length;
-  if (count < 3) return {count, score: null};
-  const score = answered.reduce((sum, v) => sum + 3 - v, 0);
-  const mean = score / count;
-  return {count, score, max: count * 3, note: mean >= 2.3 ? 0 : mean >= 1.3 ? 1 : 2};
+function scoreSection(values, group) {
+  const start = group * PER_SECTION;
+  const counted = values.filter((v, i) => start + i + 1 !== MOTIVE && answered(v));
+  const count = counted.length;
+  if (count < 3) return { count, score: null };
+  const score = counted.reduce((sum, v) => sum + 3 - v, 0);
+  const note = score * 10 >= 23 * count ? 0 : score * 10 >= 13 * count ? 1 : 2;
+  return { count, score, max: count * 3, note };
 }
 
 function track(fraction) {
@@ -208,11 +231,15 @@ function renderQuestion() {
   const picked = answerList[index];
   const options = choices.map((label, i) => `
     <button class="choice ${picked === i ? 'selected' : ''}" data-answer="${i}"
-      aria-pressed="${picked === i}"><span class="key">${letters[i]}</span>${label}</button>`).join('');
+      aria-pressed="${picked === i}"><span class="key">${letters[i]}</span>${escapeText(label)}</button>`).join('');
   const back = editing ? '‹ 返回結果' : '‹ 上一題';
   const skip = index + 1 === total && !editing ? '跳過並看結果' : '跳過此題';
+  const lead = index + 1 === MOTIVE
+    ? '<p class="caption">只記錄你最在意的事。四個選項都不計分。</p>'
+    : index === 0 ? '<p class="caption">請想著同一段關係。沒有合適選項時可以跳過。</p>' : '';
   panel.innerHTML = `
-    <h1 tabindex="-1" aria-label="第 ${index + 1} 題，${question}">${question}</h1>
+    <h1 tabindex="-1"> <span class="sr-only">第 ${index + 1} 題，</span>${escapeText(question)}</h1>
+    ${lead}
     <div class="options">${options}</div>
     <nav class="nav" aria-label="切換題目">
       <button id="back" ${!editing && index === 0 ? 'disabled' : ''}>${back}</button>
@@ -220,32 +247,102 @@ function renderQuestion() {
     </nav>`;
 }
 
+function choiceText(n) {
+  const value = answerList[n - 1];
+  return answered(value) ? letters[value] + ' · ' + escapeText(questions[n - 1][value + 1]) : '已跳過';
+}
+
+function keyAnswers(values) {
+  return Object.keys(keyPrompts).map(Number).filter(n => {
+    const v = values[n - 1];
+    return v === 2 || v === 3;
+  });
+}
+
+// A second response adds context. It is never taken as proof of a contradiction.
+const related = {1:4, 8:7, 9:6, 12:15, 14:15, 15:12, 16:17, 17:16, 21:22, 22:21, 23:25, 24:25, 25:24};
+function pairedAnswer(n) {
+  const other = related[n];
+  const v = answerList[other - 1];
+  if (v !== 0 && v !== 1) return '';
+  return `<p class="paired">一起看 Q${other} · ${escapeText(questions[other - 1][0])}<br><b>${choiceText(other)}</b></p>`;
+}
+
+const reflectionChoices = [
+  ['有相反例子', '想想兩次的情境有何不同。可以把原本的判斷限於特定情境，再留意差異是否持續。'],
+  ['暫時想不到', '可以先保留當下的感受。想不到例外，仍不足以說明每次都會如此。'],
+  ['經驗還不夠', '先把這件事列為待確認，留意下次實際發生的情況。']
+];
+function reflection(n) {
+  const selected = reflections.get(n);
+  const buttons = reflectionChoices.map(([label], i) =>
+    `<button data-reflect="${n}" data-option="${i}" aria-pressed="${i === selected}">${label}</button>`).join('');
+  return `<div class="reflect"><p>有沒有哪次經驗，和你的第一印象不同？</p>
+    <div class="pills" role="group" aria-label="核對不同經驗，可略過">${buttons}</div>
+    <p class="reply" role="status">${reflectionChoices[selected]?.[1] || ''}</p></div>`;
+}
+
+function renderKeys() {
+  const keys = keyAnswers(answerList);
+  if (!keys.length) {
+    if (!answerList.some((v, i) => i + 1 !== MOTIVE && answered(v))) return '';
+    return `<details class="check"><summary>回想一個不同的例子</summary>
+      <p>本次未觸發固定提示。仍可以核對正面或負面的印象。</p>${reflection(0)}</details>`;
+  }
+  const items = keys.map(n => {
+    const [topic, prompt] = keyPrompts[n];
+    return `<details class="check" data-key="${n}" ${keys.length === 1 ? 'open' : ''}>
+      <summary><span>Q${n} · ${escapeText(topic)}</span><strong>${choiceText(n)}</strong></summary>
+      <p>${escapeText(questions[n - 1][0])}</p>${pairedAnswer(n)}
+      <p class="prompt">${escapeText(prompt)}</p>${reflection(n)}
+      <button class="change" data-edit="${n - 1}">修改第 ${n} 題</button>
+    </details>`;
+  }).join('');
+  return `<section class="key-list"><h2>值得再想想的回答 <span>${keys.length}</span></h2>
+    <p class="info">展開核對具體情境。補充的感受可略過，也不改變分數。</p>${items}</section>`;
+}
+
+function sectionCard(title, group) {
+  const start = group * PER_SECTION;
+  const slice = answerList.slice(start, start + PER_SECTION);
+  const { count, score, max, note } = scoreSection(slice, group);
+  const value = score === null ? '資料不足' : `${score} / ${max}`;
+  const bar = score === null ? '' : track(score / max);
+  const trend = score === null ? '至少需答 3 道計分題' : trends[note];
+  const number = group === 3 ? 4 : 5;
+  const missing = slice.flatMap((v, i) =>
+    start + i + 1 !== MOTIVE && !answered(v) ? ['Q' + (start + i + 1)] : []);
+  const relevant = keyAnswers(answerList).filter(n => n > start && n <= start + PER_SECTION);
+  const noteText = relevant.length
+    ? `<p class="notice">${relevant.map(n => 'Q' + n).join('、')} 的回答請另看上方提示。</p>` : '';
+  const skipText = missing.length
+    ? `<p class="muted">${missing.join('、')} 未納入，相關內容仍待確認。</p>` : '';
+  return `<article class="result" data-group="${group + 1}">
+    <div class="line"><h3>${title}</h3><span class="score">${value}</span></div>
+    ${bar}<p>${trend} <span class="muted">· 計分題已答 ${count}/${number}</span></p>
+    ${noteText}${skipText}</article>`;
+}
+
 function renderReport() {
-  const answered = answerList.filter(v => v !== SKIP).length;
-  const results = sections.map(({title, notes}, i) => {
-    const start = i * PER_SECTION;
-    const {count, score, max, note} = scoreSection(answerList.slice(start, start + PER_SECTION));
-    const missing = score === null;
-    const value = missing ? '資料不足' : `${score} / ${max}`;
-    const comment = missing ? `只回答了 ${count} 題，至少回答 3 題才能顯示這項結果。` : notes[note];
-    return `<article class="result">
-      <div class="line"><h2>${title}</h2><span class="score">${value}</span></div>
-      ${missing ? '' : track(score / max)}
-      <p>${comment}</p></article>`;
-  }).join('');
-  const review = questions.map(([q, ...choices], i) => {
-    const v = answerList[i];
-    const label = v === SKIP ? '已跳過' : letters[v] + ' · ' + choices[v];
-    return `<button class="review" data-edit="${i}">${i + 1}. ${q}<span>${label}　›</span></button>`;
-  }).join('');
+  const completed = answerList.filter(answered).length;
+  const review = questions.map(([q], i) =>
+    `<button class="review" data-edit="${i}">${i + 1}. ${escapeText(q)}<span>${choiceText(i + 1)}　›</span></button>`).join('');
+  const motive = answered(answerList[MOTIVE - 1]) ? choiceText(MOTIVE) : '已跳過，動機未知';
   panel.innerHTML = `
     <h1 tabindex="-1">你的關係自測結果</h1>
-    <p class="caption">已回答 ${answered} 題，跳過 ${total - answered} 題。結果僅供自我反思，無法判定愛的真偽或對方的動機。</p>
-    ${results}
+    <p class="caption">已回答 ${completed} 題，跳過 ${total - completed} 題。結果只整理你的經驗與感受，無法判定對方的動機。</p>
+    ${renderKeys()}
+    <h2 class="results-heading">五個面向</h2>
+    <p class="info">分數描述這組已答題目的整體傾向，個別回答仍然重要。</p>
+    ${sections.map(sectionCard).join('')}
+    <section class="motive"><h2>Q19 · 最捨不得的事</h2>
+      <p>${motive}</p><span>動機單獨記錄，四個選項都不計分。</span></section>
     <details><summary>檢視或修改答案</summary>${review}</details>
     <details><summary>分數怎麼看？</summary>
-      <p class="info">A 到 D 依序計 3、2、1、0 分。跳過的題目不計入分數或滿分。每組至少回答 3 題才顯示分數。</p>
-      <p class="info">每組分數只描述這個面向的回答傾向。這份自評未經心理量表驗證，各組不相加，也沒有及格線。</p>
+      <p class="info">25 題中有 24 道計分題。A 至 D 依序計 3、2、1、0 分。跳過不計入分數或滿分。每組至少回答 3 道計分題才顯示分數。</p>
+      <p class="info">因為 Q19 只記動機，第四組最多 12 分，請勿直接與舊版比較。其他四組最多各 15 分。平均達 2.3 為較正向，低於 1.3 為較多顧慮，其餘為混合或待協調。</p>
+      <p class="info">在 ${Object.keys(keyPrompts).map(n => 'Q' + n).join('、')} 選 C 或 D 時會有獨立提示。沒有觸發提示也不能代表沒有分歧。</p>
+      <p class="info">這份自評未經心理量表驗證，各組不相加，也沒有及格線。</p>
     </details>
     <button class="restart" id="restart">清除答案，重新測驗</button>`;
 }
@@ -258,7 +355,7 @@ function render(focus = true) {
   el('progress').innerHTML = sections.map((_, i) =>
     track(Math.min(1, Math.max(0, (current - i * PER_SECTION) / PER_SECTION)))).join('');
   el('stageNum').textContent = finished ? '' : String(stage + 1).padStart(2, '0');
-  el('stageName').textContent = finished ? '五個面向' : sections[stage].name;
+  el('stageName').textContent = finished ? '個人回顧' : sections[stage];
   if (finished) renderReport();
   else renderQuestion();
   if (focus) {
@@ -267,13 +364,42 @@ function render(focus = true) {
   }
 }
 
+function toggleReflection(button) {
+  const n = Number(button.dataset.reflect);
+  const option = Number(button.dataset.option);
+  const box = button.closest('.reflect');
+  if (reflections.get(n) === option) reflections.delete(n);
+  else reflections.set(n, option);
+  const selected = reflections.get(n);
+  for (const item of box.querySelectorAll('button')) {
+    item.setAttribute('aria-pressed', String(Number(item.dataset.option) === selected));
+  }
+  box.querySelector('.reply').textContent = reflectionChoices[selected]?.[1] || '';
+}
+
+function saveAnswer(at, value) {
+  if (value !== SKIP && !answered(value)) return;
+  if (answerList[at] !== value) {
+    reflections.delete(0);
+    reflections.delete(at + 1);
+    for (const [key, other] of Object.entries(related)) {
+      if (other === at + 1) reflections.delete(Number(key));
+    }
+  }
+  answerList[at] = value;
+  index = editing ? total : at + 1;
+  editing = false;
+}
+
 panel.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
+  if (button.hasAttribute('data-reflect')) {
+    toggleReflection(button);
+    return;
+  }
   if (button.hasAttribute('data-answer')) {
-    answerList[index] = Number(button.dataset.answer);
-    index = editing ? total : index + 1;
-    editing = false;
+    saveAnswer(index, Number(button.dataset.answer));
   } else if (button.id === 'back') {
     index = editing ? total : Math.max(0, index - 1);
     editing = false;
@@ -281,8 +407,9 @@ panel.addEventListener('click', event => {
     index = Number(button.dataset.edit);
     editing = true;
   } else if (button.id === 'restart') {
-    if (!window.confirm('確定清除所有答案並重新開始？')) return;
+    if (!window.confirm('確定清除所有答案與核對記錄並重新開始？')) return;
     answerList.length = 0;
+    reflections.clear();
     index = 0;
     editing = false;
   } else return;

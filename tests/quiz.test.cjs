@@ -50,21 +50,25 @@ test('25 unique questions, four options each, five groups', () => {
   assert.equal((app.markup().match(/class="choice /g) || []).length, 4);
 });
 
-test('all 3,125 possible answer combinations per group', () => {
+test('all 15,625 group and answer combinations, including skips', () => {
   const scoreSection = start().read('scoreSection');
-  for (let n = 0; n < 5 ** 5; ++n) {
-    const values = Array.from({length: 5}, (_, i) => Math.floor(n / (5 ** i)) % 5 - 1);
-    const result = scoreSection(values);
-    const counted = values.filter(v => v >= 0);
-    assert.equal(result.count, counted.length);
-    if (counted.length < 3) {
-      assert.equal(result.score, null);
-    } else {
-      const expected = counted.map(v => [3, 2, 1, 0][v]).reduce((x, y) => x + y);
-      assert.equal(result.score, expected);
-      assert.equal(result.max, counted.length * 3);
-      assert.equal(result.note, expected * 10 >= 23 * counted.length ? 0 :
-                                expected * 10 >= 13 * counted.length ? 1 : 2);
+  for (let group = 0; group < 5; ++group) {
+    for (let n = 0; n < 5 ** 5; ++n) {
+      const values = Array.from({length: 5}, (_, i) => Math.floor(n / (5 ** i)) % 5 - 1);
+      const result = scoreSection(values, group);
+      const counted = values.filter((v, i) => v >= 0 && !(group === 3 && i === 3));
+      assert.equal(result.count, counted.length);
+      if (counted.length < 3) {
+        assert.equal(result.score, null);
+        assert.equal(result.note, undefined);
+        assert.equal(result.max, undefined);
+      } else {
+        const expected = counted.map(v => [3, 2, 1, 0][v]).reduce((x, y) => x + y);
+        const mean = expected / counted.length;
+        assert.equal(result.score, expected);
+        assert.equal(result.max, counted.length * 3);
+        assert.equal(result.note, mean >= 2.3 ? 0 : mean >= 1.3 ? 1 : 2);
+      }
     }
   }
 });
@@ -79,8 +83,9 @@ test('go back, correct, finish, cancel edit, edit final answer, reset', () => {
     assert.equal(a.read('index'), i);
     a.answer(0);
   }
-  assert.equal((a.markup().match(/15 \/ 15/g) || []).length, 5);
-  assert.equal((a.markup().match(/data-edit=/g) || []).length, 25);
+  assert.equal((a.markup().match(/15 \/ 15/g) || []).length, 4);
+  assert.match(a.markup(), /12 \/ 12/);
+  assert.equal((a.markup().match(/class="review" data-edit=/g) || []).length, 25);
   a.edit(0);
   a.click('back');
   assert.equal(a.read('index'), 25);
@@ -110,4 +115,137 @@ test('no external resources, persistent storage or network APIs', () => {
   assert.doesNotMatch(page, /(?:src|href)=["'](?:https?:)?\/\//i);
   assert.doesNotMatch(code, /localStorage|sessionStorage|indexedDB|fetch\(|document\.cookie|XMLHttpRequest|sendBeacon|WebSocket/);
   assert.match(page, /default-src 'none'/);
+});
+
+const KEYS = [1, 8, 9, 12, 14, 15, 16, 17, 21, 22, 23, 24, 25];
+function finish(overrides = {}, fallback = 'A') {
+  const app = start();
+  for (let n = 1; n <= 25; n++) app.answer('ABCD'.indexOf(overrides[n] ?? fallback));
+  return app;
+}
+function groupCard(a, group) {
+  return a.markup().match(/<article\b[\s\S]*?<\/article>/g)[group - 1];
+}
+function keyBlock(a, n) {
+  return a.markup().split('data-key="' + n + '"')[1]?.split('</details>')[0] ?? '';
+}
+
+test('Q19 is reported separately, never ranked, counted or flagged', () => {
+  const app = finish({19: 'A'});
+  const first = groupCard(app, 4);
+  assert.match(first, /12 \/ 12/);
+  for (const v of [1, 2, 3, -1, 0]) {
+    app.edit(18);
+    assert.match(app.markup(), /都不計分/);
+    app.answer(v);
+    assert.equal(groupCard(app, 4), first);
+    assert.doesNotMatch(app.markup(), /data-key="19"/);
+    const motive = app.markup().match(/<section class="motive">[\s\S]*?<\/section>/)[0];
+    assert.ok(motive.includes(v === -1 ? '動機未知' : app.read(`questions[18][${v + 1}]`)));
+    assert.ok(app.markup().includes('已回答 ' + (v === -1 ? 24 : 25) + ' 題'));
+  }
+  const two = finish({16: 'A', 18: 'A', 19: 'A'}, '-');
+  assert.match(groupCard(two, 4), /資料不足/);
+  assert.match(groupCard(two, 4), /計分題已答 2\/4/);
+  assert.doesNotMatch(groupCard(two, 4), /較正向|較多顧慮|混合或待協調/);
+});
+
+test('Q17 D and a skipped Q17 cannot yield a statement about choosing to stay', () => {
+  const a = finish({17: 'D'});
+  assert.match(groupCard(a, 4), /9 \/ 12/);
+  assert.match(keyBlock(a, 17), /D · 傾向離開/);
+  assert.doesNotMatch(a.markup(), /你仍傾向選擇|你願意繼續/);
+  a.edit(15);
+  a.answer(-1);
+  assert.match(groupCard(a, 4), /6 \/ 9/);
+  assert.match(keyBlock(a, 17), /D · 傾向離開/);
+  a.edit(15);
+  a.answer(0);
+  a.edit(16);
+  a.answer(-1);
+  assert.match(groupCard(a, 4), /9 \/ 9/);
+  assert.match(groupCard(a, 4), /Q17 未納入/);
+  assert.equal(keyBlock(a, 17), '');
+  assert.doesNotMatch(a.markup(), /你仍傾向選擇|你願意繼續/);
+});
+
+test('same 12/15, different evidence for Q23, Q24 and Q25', () => {
+  for (const [n, answer] of [[23, '彼此的規劃難以共存'], [24, '完全不信任'], [25, '不會']]) {
+    const a = finish({[n]: 'D'});
+    assert.match(groupCard(a, 5), /12 \/ 15/);
+    assert.match(groupCard(a, 5), /較正向/);
+    assert.ok(groupCard(a, 5).includes(`Q${n} 的回答`));
+    assert.ok(keyBlock(a, n).includes('D · ' + answer));
+    assert.doesNotMatch(a.markup(), /你對共同生活較有信心/);
+    if (n === 24) assert.match(keyBlock(a, 24), /Q25 [\s\S]*A · 毫不猶豫/);
+    if (n === 25) assert.match(keyBlock(a, 25), /Q24 [\s\S]*A · 非常信任/);
+  }
+});
+
+test('key answers are independent of group eligibility and are never silently dropped', () => {
+  const a = finish({24: 'D'}, '-');
+  assert.match(groupCard(a, 5), /資料不足/);
+  assert.match(keyBlock(a, 24), /D · 完全不信任/);
+  assert.doesNotMatch(keyBlock(a, 24), /一起看 Q25/);
+  assert.equal((a.markup().match(/data-key=/g) || []).length, 1);
+  for (const letter of ['A', 'B', 'C', 'D', '-']) {
+    const all = finish({}, letter);
+    const got = [...all.markup().matchAll(/data-key="(\d+)"/g)].map(m => +m[1]);
+    assert.deepEqual(got, 'CD'.includes(letter) ? KEYS : []);
+  }
+  assert.doesNotMatch(finish({}, '-').markup(), /data-reflect|data-key=|NaN|undefined/);
+});
+
+test('counterexamples stay unscored, toggle off and reset only when relevant', () => {
+  const a = finish({12: 'D', 24: 'C'});
+  const scores = a.read('JSON.stringify(answerList)');
+  a.read(`
+    const results = { pressed: {}, reply: {textContent: ''} };
+    const choose = (n, i) => toggleReflection({
+      dataset: {reflect: String(n), option: String(i)},
+      closest: () => ({
+        querySelectorAll: () => [0,1,2].map(j => ({
+          dataset: {option: String(j)},
+          setAttribute: (attr, val) => {results.pressed[j] = val;}
+        })),
+        querySelector: () => results.reply
+      })
+    });
+    choose(24,0)
+  `);
+  assert.equal(a.read('results.pressed[0]'), 'true');
+  assert.match(a.read('results.reply.textContent'), /情境/);
+  assert.equal(a.read('JSON.stringify(answerList)'), scores);
+  a.read('choose(24,0)');
+  assert.equal(a.read('results.reply.textContent'), '');
+  a.read('choose(24,1); choose(12,2)');
+  a.edit(24);
+  a.answer(1); // paired Q25 is now different
+  assert.equal(a.read('reflections.has(24)'), false);
+  assert.equal(a.read('reflections.has(12)'), true);
+  a.edit(11);
+  a.answer(0);
+  assert.equal(a.read('reflections.has(12)'), false);
+  assert.equal(keyBlock(a, 12), '');
+  assert.match(groupCard(a, 3), /15 \/ 15/);
+  a.read('choose(24,1)');
+  a.click('restart');
+  assert.equal(a.read('reflections.size'), 0);
+  assert.equal(a.read('answerList.length'), 0);
+});
+
+test('V1.5 Skill, text entry point, key prompts and embedded bank agree', () => {
+  const cp = require('node:child_process');
+  const root = path.resolve(__dirname, '..');
+  cp.execFileSync(process.execPath, [path.join(root, 'scripts/build.cjs'), '--check']);
+  const skill = fs.readFileSync(path.join(root, 'skills/relationship-quiz/SKILL.md'), 'utf8');
+  const app = start();
+  assert.match(skill, /Q19 只記錄動機/);
+  assert.match(skill, /預設不含精確分數/);
+  assert.match(skill, /快速模式、直接要結果或額度已用完時/);
+  assert.match(skill, /獨立擇偶模式.*不生成題號/);
+  assert.match(skill, /若出現具體暴力.*暫停一般計分/);
+  assert.match(app.read('questions[2][0]'), /只可能成為朋友/);
+  assert.doesNotMatch(page, /如果她變成男性|選擇她|願意和她/);
+  assert.equal(app.read('Object.keys(keyPrompts).join(",")'), KEYS.join(','));
 });
