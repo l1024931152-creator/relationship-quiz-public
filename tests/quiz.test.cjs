@@ -234,7 +234,7 @@ test('counterexamples stay unscored, toggle off and reset only when relevant', (
   assert.equal(a.read('answerList.length'), 0);
 });
 
-test('V1.5 Skill, text entry point, key prompts and embedded bank agree', () => {
+test('V1.5.1 Skill, text entry point, key prompts and embedded bank agree', () => {
   const cp = require('node:child_process');
   const root = path.resolve(__dirname, '..');
   cp.execFileSync(process.execPath, [path.join(root, 'scripts/build.cjs'), '--check']);
@@ -248,4 +248,43 @@ test('V1.5 Skill, text entry point, key prompts and embedded bank agree', () => 
   assert.match(app.read('questions[2][0]'), /只可能成為朋友/);
   assert.doesNotMatch(page, /如果她變成男性|選擇她|願意和她/);
   assert.equal(app.read('Object.keys(keyPrompts).join(",")'), KEYS.join(','));
+});
+
+function handout() {
+  const root = path.resolve(__dirname, '..');
+  return require('node:child_process').execFileSync(process.execPath,
+    [path.join(root, 'scripts/build.cjs'), '--share'], {encoding: 'utf8'});
+}
+
+test('AI handout preserves every question and all four button labels in order', () => {
+  const app = start();
+  const copy = handout();
+  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.5\.1/);
+  const entries = [...copy.matchAll(/^Q(\d+) (.+)\nA · (.+)　B · (.+)　C · (.+)　D · (.+)$/gm)];
+  assert.equal(entries.length, 25);
+  for (const [i, entry] of entries.entries()) {
+    assert.equal(Number(entry[1]), i + 1);
+    assert.deepEqual(entry.slice(2), Array.from(app.read(`questions[${i}]`)));
+  }
+  for (const n of KEYS) {
+    const [name, prompt] = app.read(`keyPrompts[${n}]`);
+    assert.ok(copy.includes(`| Q${n} | ${name} | ${prompt} |`));
+  }
+  assert.doesNotMatch(copy, /github\.com|repository|\.zip\b|## 版本與來源|SKILL\.md/);
+});
+
+test('AI entry points specify native selection, optional custom input and a text fallback', () => {
+  const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const skill = read('skills/relationship-quiz/SKILL.md');
+  const prompt = read('關係自測-GPT提示詞.txt');
+  assert.equal(prompt.slice(prompt.indexOf('# 關係自測')), skill.slice(skill.indexOf('# 關係自測')));
+  for (const text of [skill, prompt, handout()]) {
+    for (const phrase of ['單人自測','雙人各自作答','我適合怎樣的伴侶','原生互動功能',
+        '自訂回答','自訂輸出','原生文字對話框','保留原答案和進度','不增加分數或分母',
+        '分組、翻頁和返回不算答案','只留文字','不模擬按鈕或彈窗','1–4 依序對應 A–D',
+        'Q19 只記錄動機','預設不含精確分數','暫停一般計分']) {
+      assert.ok(text.includes(phrase), `缺少對話規則：${phrase}`);
+    }
+    assert.doesNotMatch(text, /使用者只需回覆字母/);
+  }
 });
