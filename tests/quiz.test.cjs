@@ -234,7 +234,7 @@ test('counterexamples stay unscored, toggle off and reset only when relevant', (
   assert.equal(a.read('answerList.length'), 0);
 });
 
-test('V1.5.1 Skill, text entry point, key prompts and embedded bank agree', () => {
+test('V1.5.2 Skill, text entry point, key prompts and embedded bank agree', () => {
   const cp = require('node:child_process');
   const root = path.resolve(__dirname, '..');
   cp.execFileSync(process.execPath, [path.join(root, 'scripts/build.cjs'), '--check']);
@@ -259,7 +259,7 @@ function handout() {
 test('AI handout preserves every question and all four button labels in order', () => {
   const app = start();
   const copy = handout();
-  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.5\.1/);
+  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.5\.2/);
   const entries = [...copy.matchAll(/^Q(\d+) (.+)\nA · (.+)　B · (.+)　C · (.+)　D · (.+)$/gm)];
   assert.equal(entries.length, 25);
   for (const [i, entry] of entries.entries()) {
@@ -280,11 +280,113 @@ test('AI entry points specify native selection, optional custom input and a text
   assert.equal(prompt.slice(prompt.indexOf('# 關係自測')), skill.slice(skill.indexOf('# 關係自測')));
   for (const text of [skill, prompt, handout()]) {
     for (const phrase of ['單人自測','雙人各自作答','我適合怎樣的伴侶','原生互動功能',
-        '自訂回答','自訂輸出','原生文字對話框','保留原答案和進度','不增加分數或分母',
+        '自訂回答','自訂輸出','原題卡內直接輸入','保留原答案和進度','不增加分數或分母',
         '分組、翻頁和返回不算答案','只留文字','不模擬按鈕或彈窗','1–4 依序對應 A–D',
         'Q19 只記錄動機','預設不含精確分數','暫停一般計分']) {
       assert.ok(text.includes(phrase), `缺少對話規則：${phrase}`);
     }
     assert.doesNotMatch(text, /使用者只需回覆字母/);
   }
+});
+
+function inlineHelper(text) {
+  const source = text.match(/```js\n(function mountInlineReply[\s\S]*?)\n```/);
+  assert.ok(source, '同卡文字輸入範例缺失');
+  return source[1];
+}
+
+// A small DOM adapter exercises the optional in-card component. It is not a Muse client.
+function inlineCard(submit, label) {
+  const source = inlineHelper(fs.readFileSync(path.join(__dirname, '..', 'skills/relationship-quiz/SKILL.md'), 'utf8'));
+  const mount = vm.runInNewContext('(' + source + ')');
+  function make(tag) {
+    return {
+      tag, value: '', style: {}, children: [], attributes: {},
+      setAttribute(k, v) { this.attributes[k] = v; },
+      append(...children) { this.children.push(...children); },
+      blur() { this.blurred = true; },
+      remove() { this.removed = true; }
+    };
+  }
+  const slot = make('slot');
+  slot.ownerDocument = {createElement: make};
+  const dispose = mount(slot, submit, label);
+  assert.equal(slot.children.length, 1);
+  const box = slot.children[0];
+  const [input, send, cancel, status] = box.children;
+  const type = value => { input.value = value; input.oninput(); };
+  return {input, send, cancel, status, box, type, dispose};
+}
+
+test('same-card input rule and component agree in all three AI formats', () => {
+  const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const skill = read('skills/relationship-quiz/SKILL.md');
+  for (const text of [skill, read('關係自測-GPT提示詞.txt'), handout()]) {
+    assert.equal(inlineHelper(text), inlineHelper(skill));
+    assert.match(text, /D 下方、跳過與上一題上方/);
+    assert.match(text, /不能先送出這四個字/);
+    assert.match(text, /也可直接在聊天欄輸入自己的回答/);
+    assert.match(text, /保留先前已確認答案/);
+    assert.doesNotMatch(text, /「自訂回答」「跳過」「上一題」|請在下方輸入，也可取消|5 自訂、0 跳過|優先開啟原生文字對話框/);
+  }
+});
+
+test('Q12 accepts multiline text on the card without sending a control label or a draft', async () => {
+  const replies = [];
+  const card = inlineCard(text => replies.push(text));
+  assert.equal(card.input.tag, 'textarea');
+  assert.equal(card.input.attributes['aria-label'], '自訂回答');
+  assert.equal(card.send.hidden, true);
+  card.type('  \n　');
+  assert.equal(card.send.disabled, true);
+  await card.send.onclick();
+  card.type('這次');
+  card.type('  這次我付\n下次對方付  ');
+  assert.deepEqual(replies, []);
+  assert.equal(card.send.hidden, false);
+  assert.equal(card.send.disabled, false);
+  await Promise.all([card.send.onclick(), card.send.onclick()]);
+  assert.deepEqual(replies, ['這次我付\n下次對方付']);
+  assert.equal(card.box.removed, true);
+  assert.equal(card.input.value, '');
+});
+
+test('cancel keeps the question editable and navigation discards unsent text', async () => {
+  const replies = [];
+  const card = inlineCard(text => replies.push(text), '自訂補充');
+  assert.equal(card.input.attributes['aria-label'], '自訂補充');
+  card.type('舊草稿');
+  card.cancel.onclick();
+  assert.equal(card.input.value, '');
+  assert.equal(card.send.hidden, true);
+  assert.ok(!card.box.removed);
+  card.type('取消後重填');
+  card.dispose();
+  assert.equal(card.input.value, '');
+  assert.equal(card.box.removed, true);
+  await card.send.onclick();
+  assert.deepEqual(replies, []);
+});
+
+test('a failed submission preserves the draft for retry and locks it only while sending', async () => {
+  let attempts = 0;
+  const card = inlineCard(async text => {
+    assert.equal(text, '這是一個例子');
+    attempts++;
+    if (attempts === 1) throw new Error('offline');
+    return attempts > 2;
+  }, '自訂輸出');
+  card.type('這是一個例子');
+  for (let i = 0; i < 2; i++) {
+    const pending = card.send.onclick();
+    assert.equal(card.input.readOnly, true);
+    await pending;
+    assert.equal(card.input.readOnly, false);
+    assert.equal(card.send.disabled, false);
+    assert.equal(card.input.value, '這是一個例子');
+    assert.match(card.status.textContent, /再試/);
+  }
+  await card.send.onclick();
+  assert.equal(attempts, 3);
+  assert.equal(card.box.removed, true);
 });

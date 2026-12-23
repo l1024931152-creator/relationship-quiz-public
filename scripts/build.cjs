@@ -20,7 +20,7 @@ function update(file, next) {
 
 const skill = read('skills/relationship-quiz/SKILL.md');
 const body = skill.replace(/^---\n[\s\S]*?\n---\n+/, '');
-assert.match(body, /^# 關係自測.* V1\.5\.1\n/);
+assert.match(body, /^# 關係自測.* V1\.5\.2\n/);
 const bank = body.split('## 固定題庫\n')[1].split('## 版本與來源')[0];
 const questions = Array.from(bank.matchAll(/^\*\*(\d+)\. (.+?)\*\*\n- A\. (.+)\n- B\. (.+)\n- C\. (.+)\n- D\. (.+)$/gm), (m, i) => {
   assert.equal(+m[1], i + 1, '題號須連續');
@@ -46,7 +46,7 @@ const data = [
 const html = read('index.html');
 const block = /\/\/ BEGIN QUIZ DATA\n[\s\S]*?\/\/ END QUIZ DATA/g;
 assert.equal(html.match(block)?.length, 1, '找不到唯一的題庫區塊');
-const intro = '請在這段聊天主持繁體中文關係自測 V1.5.1，從第一個尚未決定的步驟開始。優先使用平台原生單選按鈕或快捷回覆，等待實際選擇再前進。只有自訂時才要求文字輸入。請勿將純文字選項說成可點擊的按鈕。';
+const intro = '請在這段聊天主持繁體中文關係自測 V1.5.2，從第一個尚未決定的步驟開始。請把自訂回答做成 D 下方的原生可填文字欄，讓我在同一張題卡直接輸入。不要把「自訂回答」設為會送出訊息的按鈕。不能內嵌時，我可在聊天欄直接輸入。若本對話已有作答，保留進度。請勿將純文字選項說成可點擊的按鈕。';
 const asText = text => text.replace(/\*\*/g, '').replace(/^#+ /gm, '').trim();
 
 // Produce a short, single-message handout without repository metadata or examples.
@@ -72,9 +72,10 @@ if (process.argv.includes('--share')) {
     '伴侶適配畫像',
     '沒有具體對象或只想了解擇偶方向時，跳過固定題，不產生五組分數。先了解本人重視的支持、可協商或不可妥協的安排、常被吸引但也感到疲憊的相處模式。每次給具體、可略過的中立選項，最多三次，與動態追問共用額度，快速模式或直接要結論時不補問。只採用本人明確確認的偏好和具體經驗，不能將單次低分反轉為理想條件，也不根據年齡、性別、收入或人格類型猜測適配。',
     blockOf('### 標準輸出：伴侶適配畫像', '### 示範（虛構'),
-    '25 道固定題。逐題建立單選卡，不要一次把題庫傳給作答者。',
+    '25 道固定題。每次只送一題，保留原卡內的自填欄及 A–D。',
     compact,
-    '開始時只送出當前步驟的互動選項，等待選擇。'
+    blockOf('## 僅供能在聊天題卡中執行互動元件的助手', '## 版本與來源'),
+    '開始或續測時只呈現當前題卡。原生文字欄優先，不能內嵌時直接接受聊天欄文字。不要發送自訂佔位訊息。'
   ];
   process.stdout.write(rules.join('\n\n') + '\n');
 } else {
