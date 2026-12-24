@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14121d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>關係自測 V1.5 · 25 題</title>
+<title>關係自測 V1.6 · 25 題</title>
 <style>
 :root {
   color-scheme: dark;
@@ -108,6 +108,10 @@ h2 span {color: var(--accent); font: 16px ui-monospace, monospace; margin-left: 
   .privacy, .nav {margin-top: 8px}
 }
 @media (min-width: 700px) {main {padding-top: 6vh} .stage {margin-top: 34px}}
+#research-topic {display:block; width:100%; max-width:100%; margin:12px 0; min-height:48px; font:inherit; color:var(--text); background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:8px}
+.research-source {border-top:1px solid var(--rule); padding:10px 0; overflow-wrap:anywhere}
+.research-source h3 {margin-bottom:8px; font-size:15px}
+.research-source p {font-size:14px; line-height:1.6}
 </style>
 </head>
 <body>
@@ -116,7 +120,7 @@ h2 span {color: var(--accent); font: 16px ui-monospace, monospace; margin-left: 
     <div class="label">
       <svg class="logo" viewBox="0 0 36 32" fill="none" stroke-width="2.5" aria-hidden="true">
         <circle cx="12.5" cy="16" r="10.5" stroke="#c4a7fa"/><circle cx="23.5" cy="16" r="10.5" stroke="#f3dadd"/>
-      </svg>關係自測 <span class="version">V1.5</span>
+      </svg>關係自測 <span class="version">V1.6</span>
     </div>
     <div id="count"></div>
   </header>
@@ -145,6 +149,7 @@ h2 span {color: var(--accent); font: 16px ui-monospace, monospace; margin-left: 
       <rect x="2" y="7" width="12" height="9" rx="2"/><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M8 10v3"/>
     </svg>答案只留在本頁，重新整理即清除
   </footer>
+  <p class="info">若出現暴力、威脅、強迫或控制，請停止作答，優先確保安全並尋求可信支持；不鼓勵冒險對質。</p>
 </main>
 <script>
 'use strict';
@@ -192,6 +197,10 @@ const keyPrompts = {
   25: ["再次選擇","重新選擇和維持現狀，對你而言有什麼差別？"]
 };
 // END QUIZ DATA
+// BEGIN RESEARCH DATA
+const researchContexts = {"1":"性滿意度本身有價值；永久無性生活的 D 不代表只為性，須區分需求與對人的欣賞。","2":"審美改變的假設不等於真實經驗；外貌吸引下降不證明人格欣賞消失。","3":"友情與戀愛需求不同；不願成為摯友不代表不愛或缺乏戀愛能力。","4":"三天兩人一起獨處且無接觸是反事實；需要日常活動或身體親密，不等於不喜歡對方。","5":"對替代選項感到心動不證明不忠；意願、約定和實際行為分開。","6":"少向伴侶傾訴可能源於個人界線或另有支持；不能單靠分享頻率定論。","7":"不同價值觀可以尊重並協商；本題不是對感知回應品質的直接測量。","8":"區分安全威脅、隱私界線、情境及自我表達；不能從回答診斷對方。","9":"感受與具體回應分開；一次低落時的疲憊不能代表所有互動。","10":"偏好一起活動或安靜陪伴不代表不親密；此題非直接回應品質測量。","11":"生活品質受工作、健康、家庭及時間等影響；先勿將變化完全歸因於伴侶。","12":"單方付款不證明受利用；核對雙方協議、能力、負擔與感知公平。","13":"接觸新觀點與共同新活動不同；頻率少不等於對方阻礙成長。","14":"尊重本人的自主目標；支持不等於改造，區分協商與具體阻礙。","15":"回想具體困難和分工；能力、資源與特殊時期可能造成暫時不對等。","16":"重新認識只反映此刻假設；不能據此推定實際未來選擇。","17":"區分不可回收成本、依戀、現實責任與未來價值；D 不能確診沉沒成本偏誤。","18":"孤獨、恐懼單身與支持需求不同；不要把需要陪伴等同不真誠。","19":"只記錄本人最捨不得的因素，四個選項與只留文字都不排名、不計分；動機仍可能複雜。","20":"無人知情不同於主動隱瞞；社會支持、文化或安全考量不等於虛榮。","21":"十年假設只表達當下意願；不能預測未來十年幸福或分手。","22":"核對有無具體、持續改善；分歧本身並不等於失敗。威脅或暴力優先安全。","23":"理解彼此目標、目標一致及可協商差異須區分；不知道對方目標時保留未知。","24":"不信任不是已背約的證據；核對具體事件，避免猜測或鼓勵監控。","25":"假設下的再選擇反映當前主觀意願；與信任或其他回答的矛盾保留，不預測結局。"};
+const researchSources = [{"id":"R01","author":"Sternberg 1986","reference":"DOI 10.1037/0033-295X.93.2.119","questionNumbers":[1,2,3,4],"relevance":"概念相關","claim":"親密、激情與決定或承諾是可區分的概念。","limit":"理論框架未證明本工具的反事實題或高分更成熟。","status":"正文片段已核對"},{"id":"R02","author":"Joel 等 2020","reference":"DOI 10.1073/pnas.1917036117","questionNumbers":[1,21,22,25],"relevance":"概念相關","claim":"43 個縱向資料集（11,196 對伴侶）中，性滿意度、感知承諾、感激等與關係品質有關。","limit":"關係品質變化難以預測；不能推出個人十年結局。","status":"正文片段已核對"},{"id":"R03","author":"Laurenceau 等 1998","reference":"PMID 9599440","questionNumbers":[6,8,9],"relevance":"概念相關","claim":"兩項互動日記研究顯示揭露、感知回應與親密感相關。","limit":"互動日記不證明少傾訴等於關係不好，也不計量本題。","status":"原始摘要已核對"},{"id":"R04","author":"Laurenceau 等 2005","reference":"PMID 15982109","questionNumbers":[6,8,9],"relevance":"概念相關","claim":"96 對已婚伴侶 42 天日記中，揭露、感知回應與親密感相關。","limit":"已婚樣本不能直接外推所有伴侶或單題答案。","status":"原始摘要已核對"},{"id":"R05","author":"Aron 等 2000","reference":"PMID 10707334","questionNumbers":[13],"relevance":"間接","claim":"問卷、調查及短時實驗中，共同新鮮活動可與較好的當下關係體驗相關。","limit":"共同活動不等同於接觸新知；短時效應非長期預測。","status":"原始摘要已核對"},{"id":"R06","author":"Drigotas 等 1999","reference":"PMID 10474210","questionNumbers":[14],"relevance":"概念相關","claim":"四項研究中伴侶對本人理想自我的支持與個人成長和關係功能相關。","limit":"不代表必須認同每項目標，更不能要求改造伴侶。","status":"原始摘要已核對"},{"id":"R07","author":"Peetz 等 2023","reference":"DOI 10.1177/02654075231187897","questionNumbers":[12],"relevance":"概念相關","claim":"兩個樣本的財務分歧常涉及公平和責任，部分爭議與較差的自述結果相關。","limit":"回顧和求助貼文有選擇偏差；付款比例不等於利用。","status":"正文片段已核對"},{"id":"R08","author":"Falconier 等 2015","reference":"PMID 26295276","questionNumbers":[15,22],"relevance":"概念相關","claim":"72 個樣本中共同應對壓力與關係滿意度相關。","limit":"群體相關不是因果，也不支持特定分工方式的評分。","status":"原始摘要已核對"},{"id":"R09","author":"Rusbult 等 1998","reference":"DOI 10.1111/j.1475-6811.1998.tb00177.x","questionNumbers":[5,16,17],"relevance":"概念相關","claim":"投入模型區分滿意度、替代選項、投入和承諾。","limit":"該量表效度不等於本題效度；投入不全是沉沒成本。","status":"原始摘要已核對"},{"id":"R10","author":"Tran 等 2019","reference":"DOI 10.1111/pere.12268","questionNumbers":[5,16,17],"relevance":"概念相關","claim":"202 個獨立樣本中滿意度、投入、替代選項與承諾相關。","limit":"群體相關不可轉成本工具權重或判斷個人動機。","status":"原始摘要已核對"},{"id":"R11","author":"Spielmann 等 2013；2018 勘誤","reference":"PMID 24128187；勘誤 PMID 30321050","questionNumbers":[18],"relevance":"間接","claim":"恐懼單身與不滿意關係中較低的離開意願相關。","limit":"孤獨不等同恐懼單身；勘誤澄清第 3 項研究量表措辭。","status":"原始摘要及勘誤說明已核對"},{"id":"R12","author":"Lehmiller 2009","reference":"PMID 19713569","questionNumbers":[20],"relevance":"間接","claim":"研究中隱藏戀情與承諾等自述結果相關。","limit":"主動隱藏並非本題無人知情的假設；安全文化因素需另考量。","status":"原始摘要已核對"},{"id":"R13","author":"Wieselquist 等 1999","reference":"PMID 10573874","questionNumbers":[24],"relevance":"概念相關","claim":"兩項縱向研究支持承諾、維護關係行為與感知信任的關聯。","limit":"自己的感知不證明對方實際守約或失約。","status":"原始摘要已核對"},{"id":"R14","author":"Riediger、Rauers 2010","reference":"PMID 20338101","questionNumbers":[23],"relevance":"間接","claim":"69 對伴侶的縱向研究中理解彼此目標與滿意或親密感相關。","limit":"理解目標並不等同目標一致，追蹤僅 47 對，不能預測人生安排。","status":"原始摘要已核對"}];
+// END RESEARCH DATA
 
 const sections = [
   '親密接觸以外的吸引力', '精神與情緒契合', '日常生活與成長',
@@ -323,6 +332,33 @@ function sectionCard(title, group) {
     ${noteText}${skipText}</article>`;
 }
 
+// Local, fixed and independent of answer values; no network, storage or inference.
+function sourcesForQuestion(n, catalog = researchSources) {
+  if (!Number.isInteger(n) || n < 1 || n > total) return [];
+  const verified = /^(原始摘要已核對|正文片段已核對|原始摘要及勘誤說明已核對)$/;
+  return catalog.filter(r => r && Array.isArray(r.questionNumbers) && r.questionNumbers.includes(n)
+    && verified.test(r.status) && r.id && r.author && r.reference && r.relevance && r.claim && r.limit).slice(0,2);
+}
+function researchMarkup(n, catalog = researchSources, knownUnknown = "") {
+  if (!Number.isInteger(n) || n < 1 || n > total) return '<p class="info">請選一個你想了解的題目。未選擇前不顯示引用。</p>';
+  const r = sourcesForQuestion(n,catalog);
+  const context = '<p class="info">Q' + n + ' · 其他合理解釋／限制：' + escapeText(researchContexts[n]) + '</p>';
+  if (!r.length) return context + knownUnknown + '<p class="notice">證據不足：目前沒有已核實且適用的固定來源。</p>';
+  return context + knownUnknown + r.map(item => `<article class="research-source" data-source="${escapeText(item.id)}">
+    <h3>${escapeText(item.id)} · ${escapeText(item.author)}</h3>
+    <p>識別碼：${escapeText(item.reference)}</p><p>適用題號：${item.questionNumbers.map(x => 'Q'+x).join('、')} · ${escapeText(item.relevance)}</p>
+    <p>支持的概念：${escapeText(item.claim)}</p><p>限制：${escapeText(item.limit)}</p>
+    <p>核實狀態：${escapeText(item.status)}</p></article>`).join('');
+}
+function renderResearch() {
+  return `<details id="research" class="check"><summary>研究依據（選填）</summary>
+    <p class="info">文獻只支持相關概念，沒有驗證本題、分值或門檻。每次至多兩筆，僅依你主動選擇的題號展示；不查外網、不傳答案。</p>
+    <label for="research-topic">選擇研究主題</label>
+    <select id="research-topic"><option value="0">尚未選擇</option>${questions.map(([q],i)=>`<option value="${i+1}">Q${i+1} · ${escapeText(q)}</option>`).join('')}</select>
+    <div id="research-output" aria-live="polite">${researchMarkup(0)}</div>
+  </details>`;
+}
+
 function renderReport() {
   const completed = answerList.filter(answered).length;
   const review = questions.map(([q], i) =>
@@ -344,6 +380,8 @@ function renderReport() {
       <p class="info">在 ${Object.keys(keyPrompts).map(n => 'Q' + n).join('、')} 選 C 或 D 時會有獨立提示。沒有觸發提示也不能代表沒有分歧。</p>
       <p class="info">這份自評未經心理量表驗證，各組不相加，也沒有及格線。</p>
     </details>
+    <p class="info">這是關係自我反思，不能預測幸福率、分手機率或十年結果。若有暴力、威脅、強迫、跟蹤或控制，暫停測驗，優先確保安全並尋求可信支持；不要冒險對質或用高分淡化危險。</p>
+    ${renderResearch()}
     <button class="restart" id="restart">清除答案，重新測驗</button>`;
 }
 
@@ -390,6 +428,21 @@ function saveAnswer(at, value) {
   index = editing ? total : at + 1;
   editing = false;
 }
+
+panel.addEventListener('change', event => {
+  if (event.target.id !== 'research-topic' || index !== total) return;
+  const output = el('research-output');
+  if (output) {
+    const n = Number(event.target.value);
+    // A private review of the selected question. Source selection is independent of answers.
+    const valid = Number.isInteger(n) && n >= 1 && n <= total;
+    const original = valid ? '<p class="info">原回答：' + choiceText(n) + '。</p>' : '';
+    const knownUnknown = valid ? '<p class="info">已知：' +
+      (answered(answerList[n-1]) ? '本人選擇了這個回答。' : '本題沒有有效選擇。') +
+      ' 未知：實際事件、對方動機及未來情況均需另核對。</p>' : '';
+    output.innerHTML = original + researchMarkup(n, researchSources, knownUnknown);
+  }
+});
 
 panel.addEventListener('click', event => {
   const button = event.target.closest('button');
