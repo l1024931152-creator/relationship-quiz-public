@@ -46,6 +46,8 @@
 
 ## 維護與驗證
 
+版本開發與維護紀錄請見 [版本開發與維護紀錄](DEVELOPMENT.md)。
+
 [SKILL.md](skills/relationship-quiz/SKILL.md) 是固定題庫和關鍵追問的共同來源。改動題庫或規則後，使用 Node.js 18 或以上版本同步入口、執行測試。無須安裝 npm 依賴。
 
 ```sh
