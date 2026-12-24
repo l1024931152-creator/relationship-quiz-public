@@ -11,7 +11,7 @@ const code = page.match(/<script>([\s\S]+?)<\/script>/)[1];
 function start() {
   const elements = {};
   const listeners = {};
-  for (const [, id] of page.matchAll(/\bid="(\w+)"/g)) {
+  for (const [, id] of page.matchAll(/\bid="([\w-]+)"/g)) {
     elements[id] = {
       innerHTML: '',
       querySelector: () => ({focus() {}}),
@@ -35,6 +35,8 @@ function start() {
   }
   return {
     read, markup, click,
+    selectResearch: n => listeners.change({target:{id:'research-topic',value:String(n)}}),
+    researchOutput: () => elements['research-output'].innerHTML,
     answer: v => click('', {answer: String(v)}),
     edit: q => click('', {edit: String(q)})
   };
@@ -234,7 +236,7 @@ test('counterexamples stay unscored, toggle off and reset only when relevant', (
   assert.equal(a.read('answerList.length'), 0);
 });
 
-test('V1.5.3 Skill, text entry point, key prompts and embedded bank agree', () => {
+test('V1.6 Skill, text entry point, key prompts and embedded bank agree', () => {
   const cp = require('node:child_process');
   const root = path.resolve(__dirname, '..');
   cp.execFileSync(process.execPath, [path.join(root, 'scripts/build.cjs'), '--check']);
@@ -259,7 +261,7 @@ function handout() {
 test('AI handout preserves every question and all four button labels in order', () => {
   const app = start();
   const copy = handout();
-  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.5\.3/);
+  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.6/);
   const entries = [...copy.matchAll(/^Q(\d+) (.+)\nA · (.+)　B · (.+)　C · (.+)　D · (.+)$/gm)];
   assert.equal(entries.length, 25);
   for (const [i, entry] of entries.entries()) {
@@ -437,5 +439,133 @@ test('shared rules appear once outside widget instructions; current version and 
     assert.ok(t.indexOf(title)<t.indexOf('僅供能在聊天題卡中執行互動元件的助手'));
     assert.doesNotMatch(t.split('## 版本與來源')[0],/V1\.5\.2|如果雙方選擇在同一對話互答|先交付各自的私人結果|缺一份只交付個人報告|交付已完成的一方的單人報告/);
     assert.match(t,/個人報告只在已驗證為本人專用的私人對話交付/);
+  }
+});
+
+test('V1.6 frozen baseline questions, score function and inline submit helper unchanged', () => {
+  const crypto = require('node:crypto');
+  const hash = x => crypto.createHash('sha256').update(x).digest('hex');
+  const skill = fs.readFileSync(path.join(__dirname,'..','skills/relationship-quiz/SKILL.md'),'utf8');
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname,'..','tests/baseline-invariants.json'),'utf8'));
+  assert.equal(hash(code.match(/\/\/ BEGIN QUIZ DATA\n[\s\S]*?\/\/ END QUIZ DATA/)[0]),manifest.quizData);
+  assert.equal(hash(code.match(/function scoreSection\(values, group\) \{[\s\S]*?\n\}/)[0]),manifest.scoreSection);
+  assert.equal(hash(inlineHelper(skill)),manifest.inlineHelper);
+});
+
+test('V1.6 fixed research source catalog all fields, consistent across HTML, Skill, TXT', () => {
+  const a=start(), share=handout();
+  const skill=fs.readFileSync(path.join(__dirname,'..','skills/relationship-quiz/SKILL.md'),'utf8');
+  const prompt=fs.readFileSync(path.join(__dirname,'..','關係自測-GPT提示詞.txt'),'utf8');
+  const data=JSON.parse(a.read('JSON.stringify(researchSources)'));
+  assert.equal(data.length,14);
+  for(const row of data){
+    for(const field of ['id','author','reference','relevance','claim','limit','status'])assert.ok(row[field]);
+    assert.ok(row.questionNumbers.length);
+    const canonical = '| '+[row.id,row.author,row.reference,row.questionNumbers.join(','),row.relevance,row.claim,row.limit,row.status].join(' | ')+' |';
+    for(const text of [skill,prompt,share])assert.ok(text.includes(canonical),row.id);
+  }
+  assert.match(share,/勘誤 PMID 30321050/);
+});
+
+test('V1.6 each topic gives at most two verified citations, invalid/missing/unverified gracefully limited',()=>{
+  const a=start();
+  for(let n=1;n<=25;n++){
+    const result=JSON.parse(a.read('JSON.stringify(sourcesForQuestion('+n+'))'));
+    assert.ok(result.length<=2,n);
+    assert.ok(result.every(x=>x.questionNumbers.includes(n)));
+    const markup=a.read('researchMarkup('+n+')');
+    assert.ok((markup.match(/data-source=/g)||[]).length<=2);
+    assert.ok(markup.includes(a.read('researchContexts['+n+']')));
+    if(!result.length)assert.match(markup,/證據不足/);
+  }
+  for(const n of [7,10,11,19])assert.match(a.read('researchMarkup('+n+')'),/證據不足/);
+  assert.match(a.read('researchMarkup(1,[])'),/證據不足/);
+  assert.match(a.read('researchMarkup(1,[{...researchSources[0],status:"未核對"}])'),/證據不足/);
+  assert.match(a.read('researchMarkup(1,[{...researchSources[0],reference:""}])'),/證據不足/);
+  for(const n of [0,26,-1,1.5,NaN])assert.match(a.read('researchMarkup('+n+')'),/請選一個/);
+});
+
+test('V1.6 research hidden until report and default collapsed; citations invariant across private answers',()=>{
+  const initial=start();
+  assert.doesNotMatch(initial.markup(),/id="research"|data-source=/);
+  const allA=finish({},'A'), allD=finish({},'D'), skipped=finish({},'-');
+  for(const app of [allA,allD,skipped]){
+    assert.match(app.markup(),/<details id="research" class="check">/);
+    assert.doesNotMatch(app.markup(),/data-source=/);
+    assert.match(app.markup(),/未選擇前不顯示引用/);
+    assert.match(app.markup(),/優先確保安全/);
+  }
+  assert.equal(allA.read('researchMarkup(1)'),allD.read('researchMarkup(1)'));
+  assert.equal(allA.read('researchMarkup(1)'),skipped.read('researchMarkup(1)'));
+  assert.equal(allD.markup().match(/0 \/ 15/g).length,4);
+  assert.match(allD.markup(),/0 \/ 12/);
+  const before=allD.read('JSON.stringify(answerList)');
+  allD.read('researchMarkup(23)');
+  assert.equal(allD.read('JSON.stringify(answerList)'),before);
+});
+
+test('V1.6 25 scoped interpretation guardrails and safety, shared-audience policy in all AI formats',()=>{
+  const a=start();
+  const examples={1:/不代表只為性/,2:/不證明人格欣賞消失/,3:/不代表不愛/,4:/反事實/,
+    5:/不證明不忠/,6:/另有支持/,7:/不是.*直接測量/,8:/不能.*診斷/,9:/不能代表所有/,
+    10:/不代表不親密/,11:/工作、健康、家庭/,12:/單方付款不證明受利用/,13:/不等於對方阻礙/,
+    14:/尊重本人的自主目標/,15:/特殊時期/,16:/不能.*未來選擇/,17:/不能確診沉沒成本偏誤/,
+    18:/孤獨、恐懼單身/,19:/不排名、不計分/,20:/不等於虛榮/,21:/不能預測/,22:/優先安全/,
+    23:/可協商差異/,24:/不信任不是已背約/,25:/不預測結局/};
+  for(const [n,rule] of Object.entries(examples))assert.match(a.read('researchMarkup('+n+')'),rule);
+  const root=path.join(__dirname,'..');
+  for(const text of [fs.readFileSync(path.join(root,'skills/relationship-quiz/SKILL.md'),'utf8'),fs.readFileSync(path.join(root,'關係自測-GPT提示詞.txt'),'utf8'),handout()]){
+    for(const rule of [/作答中不展示/,/每次最多兩筆/,/不得臨時查網、補造引用、傳輸作答/,/共同聊天室不依任何私答/,/不因答 A 或 D 選不同文獻/,/雙人摘要預設不含引用/,/優先暫停普通計分及反例分析/,/不以文獻、正向分數或其他可能性淡化已述危險/,/禁用幸福率、分手機率、十年預測/])assert.match(text,rule);
+  }
+});
+
+test('V1.6 select UI change handler outputs selected topic, original answer and known/unknown; no score change',()=>{
+  const a=finish({19:'A'},'A'); const before=a.read('JSON.stringify(answerList)');
+  a.selectResearch(1); const r1=a.researchOutput();
+  assert.match(r1,/原回答：A/); assert.match(r1,/未知：實際事件、對方動機及未來情況/);
+  assert.match(r1,/data-source="R01"/); assert.match(r1,/data-source="R02"/);
+  assert.equal((r1.match(/data-source=/g)||[]).length,2);
+  a.selectResearch(11); assert.match(a.researchOutput(),/工作、健康、家庭/); assert.match(a.researchOutput(),/證據不足/);
+  a.selectResearch(18); assert.match(a.researchOutput(),/勘誤 PMID 30321050/);
+  a.selectResearch(0); assert.doesNotMatch(a.researchOutput(),/data-source=|原回答/);
+  assert.equal(a.read('JSON.stringify(answerList)'),before);
+  a.edit(0);a.answer(3);a.selectResearch(1);
+  assert.match(a.researchOutput(),/原回答：D/);assert.match(a.researchOutput(),/不代表只為性/);
+  assert.deepEqual([...a.researchOutput().matchAll(/data-source="(R\d+)"/g)].map(m=>m[1]),['R01','R02']);
+  const skipped=finish({},'-');skipped.selectResearch(1);assert.match(skipped.researchOutput(),/本題沒有有效選擇/);
+});
+
+test('V1.6 empty and free-text values excluded, Q19 all answers and text do not count',()=>{
+  const f=start().read('scoreSection');
+  for(const q19 of [0,1,2,3,-1,undefined,null,'文字：8','自訂文字']){
+    const r=f([0,0,-1,q19,0],3);
+    assert.equal(r.count,3); assert.equal(r.score,9); assert.equal(r.max,9);
+    const below=f([0,0,'文字',q19,null],3);
+    assert.equal(below.count,2); assert.equal(below.score,null);
+  }
+  const none=f([null,undefined,'自由文字',-1,''],0);
+  assert.equal(none.count,0); assert.equal(none.score,null);
+  const three=f([0,1,2,'文字',null],0);
+  assert.equal(three.count,3); assert.equal(three.score,6); assert.equal(three.max,9);
+});
+
+test('V1.6 report order on 75 selected topics: original answer → alternate explanation → known/unknown → research',()=>{
+  for(const initial of ['A','D','-']){
+    const a=finish({},initial);
+    const before=a.read('JSON.stringify(answerList)');
+    for(let n=1;n<=25;n++){
+      a.selectResearch(n);
+      const output=a.researchOutput();
+      const labels=['原回答：','其他合理解釋／限制：','已知：','未知：'];
+      let last=-1;
+      for(const label of labels){
+        const pos=output.indexOf(label);
+        assert.ok(pos>last,initial+' Q'+n+' order '+label);
+        last=pos;
+      }
+      const source=output.includes('data-source=')?output.indexOf('data-source='):output.indexOf('證據不足');
+      assert.ok(source>last,initial+' Q'+n+' source order');
+    }
+    assert.equal(a.read('JSON.stringify(answerList)'),before);
   }
 });
