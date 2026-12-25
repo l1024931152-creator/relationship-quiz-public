@@ -37,7 +37,7 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/
 
 **03　離線網頁作答**
 
-下載 [完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-v1.6.1.zip)，解壓後開啟 `index.html`。只支援單人自測，不需連網或額外服務。
+下載 [完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.2/relationship-quiz-v1.6.2.zip)，解壓後開啟 `index.html`。只支援單人自測，不需連網或額外服務。
 
 ---
 
@@ -100,12 +100,22 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/
 
 ## 版本與驗證
 
-**V1.6.1 · 正式版**　｜　41/41 自動測試通過　｜　[MIT 授權](LICENSE)
+**V1.6.2 · 正式版**　｜　47/47 自動測試通過　｜　[MIT 授權](LICENSE)
+
+網頁版已更新為 V1.6.2；AI Skill／TXT 仍沿用原 V1.6.1。
 
 [探索 V1.7 預覽](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.7.0-preview.1)（非正式）
 
 <details>
 <summary>查看版本變更與驗證範圍</summary>
+
+### V1.6.2 網頁體驗更新
+
+- 精簡淺色與深色介面，提高按鈕辨識度及文字可讀性；尊重減少動態效果設定。
+- 首題與結果頁前置安全警示，詳細求助說明可展開。
+- 結果先看五組定性趨勢，關鍵回答獨立提示；原始分數及反例可按需展開。
+- 47 項回歸及呈現測試通過；以桌面 Chromium 窄屏模擬驗證 320／390 CSS px、100／200% 文字大小與淺／深色。真實 iPhone/Safari、VoiceOver、TalkBack 及系統文字縮放仍待實機核驗，不宣稱完整無障礙認證。
+- 題庫、計分、Q19、防重、離線隱私和 AI 對話入口不變。
 
 ### V1.6 歷史更新
 
@@ -121,7 +131,7 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/
 - 拒絕失效控制、非標準數字、越界題號和倒序指標事件，防止改答或連點污染回答。
 - 25 題、24 計分題、Q19、五組門檻、隱私、引用及 V1.6 AI 對話入口不變。無新增網路或持久化。
 - Node.js 41 項回歸測試（含 15,625 計分組合）及建構同步通過。真實 iPhone/Safari、輔助技術、原生宿主及雙人路由仍待驗收；這些測試不是實機證據。
-- [歷史存檔](archive/README.md) 內的 ZIP 不是現行版本；本版發行包以檔名 v1.6.1 為準。V1.7 預覽功能另行維護，不包含在此正式版。
+- [歷史存檔](archive/README.md) 內的 ZIP 不是現行版本；V1.6.1 發行包保留為歷史版本；V1.7 預覽功能另行維護，不包含在正式版。
 
 </details>
 
