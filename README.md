@@ -6,7 +6,7 @@
 
 不作診斷，不評定伴侶價值。
 
-**[開始使用](#開始使用)**　·　[取得最新正式版](https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest)
+**[立即開始網頁自測](https://l1024931152-creator.github.io/relationship-quiz-public/)**　·　[其他使用方式](#開始使用)　·　[取得最新正式版](https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest)
 
 ---
 
@@ -35,7 +35,9 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/
 
 下載 [手機精簡 TXT](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-ai-v1.6.1.txt) 或 [完整提示詞](關係自測-GPT提示詞.txt)，傳給 AI 後說「開始關係自測」。
 
-**03　離線網頁作答**
+**03　網頁自測（線上／離線）**
+
+[立即開始自測](https://l1024931152-creator.github.io/relationship-quiz-public/) · 不需下載、登入或 AI 額度；初次載入需要網路。
 
 下載 [完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.2/relationship-quiz-v1.6.2.zip)，解壓後開啟 `index.html`。只支援單人自測，不需連網或額外服務。
 
@@ -94,7 +96,7 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/
 
 ## 模式與隱私
 
-**網頁版**只做單人自測。答案和核對記錄留在頁面記憶體，重新整理或按「清除答案，重新測驗」即可清空。網頁不連接 AI，不上傳答案，也沒有分析追蹤或第三方程式碼。
+**網頁版**只做單人自測。答案和核對記錄留在頁面記憶體，重新整理或按「清除答案，重新測驗」即可清空。網頁不連接 AI，不上傳答案，也沒有分析追蹤或第三方程式碼。線上託管服務可能記錄一般連線資訊；如需完全離線使用，可下載 ZIP。
 
 **對話版**支援標準或個人化題目、動態追問、伴侶適配畫像及無指定對象的獨立擇偶模式。雙人測試建議各自在私人對話獨立作答，再自願分享本人核准的摘要。預設省略精確分數、逐題答案和私人事件。請先了解使用的 AI 服務如何處理對話紀錄，避免輸入可識別個人的資料。
 
@@ -143,4 +145,4 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/
 
 ---
 
-準備好了？[選擇你的使用方式](#開始使用)，從第一題開始。
+準備好了？[立即開始網頁自測](https://l1024931152-creator.github.io/relationship-quiz-public/)，從第一題開始。
