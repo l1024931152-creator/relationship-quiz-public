@@ -18,7 +18,7 @@ function start() {
       addEventListener: (type, handler) => { listeners[type] = handler; }
     };
   }
-  elements.panel.contains = () => true; // Adapter dispatches fresh controls only.
+  elements.panel.contains = () => true; // This adapter dispatches fresh controls only.
   const context = vm.createContext({
     document: {getElementById: id => elements[id]},
     window: {scrollTo() {}, confirm: () => true}
@@ -237,7 +237,7 @@ test('counterexamples stay unscored, toggle off and reset only when relevant', (
   assert.equal(a.read('answerList.length'), 0);
 });
 
-test('V1.6 Skill, text entry point, key prompts and embedded bank agree', () => {
+test('V1.7-A01 Skill, text entry point, key prompts and embedded bank agree', () => {
   const cp = require('node:child_process');
   const root = path.resolve(__dirname, '..');
   cp.execFileSync(process.execPath, [path.join(root, 'scripts/build.cjs'), '--check']);
@@ -262,7 +262,7 @@ function handout() {
 test('AI handout preserves every question and all four button labels in order', () => {
   const app = start();
   const copy = handout();
-  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.6/);
+  assert.match(copy, /^請在這段聊天主持繁體中文關係自測 V1\.7-A01/);
   const entries = [...copy.matchAll(/^Q(\d+) (.+)\nA · (.+)　B · (.+)　C · (.+)　D · (.+)$/gm)];
   assert.equal(entries.length, 25);
   for (const [i, entry] of entries.entries()) {

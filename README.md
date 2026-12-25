@@ -1,4 +1,4 @@
-# 關係自測 V1.6.1 · 關係自我反思
+# 關係自測 V1.7.0-preview.1｜預覽版（V1.6 題庫）
 
 用 25 道題回顧一段關係。可以從親密接觸以外的吸引力、情緒支持、生活分工、過去投入和長期意願，分別整理自己的感受。每次只答一題，允許跳過、回頭修改和重新開始。
 
@@ -6,13 +6,13 @@
 
 **一句話安裝（支援 Skill 的 Agent）**：
 
-> 請安裝關係自測 Skill。下載 https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-skill-v1.6.1.zip，核對發行頁 SHA-256 後解壓，將 relationship-quiz/SKILL.md 放入宿主支援的 Skill 目錄。安裝後說「開始關係自測」。無需授權碼、API 金鑰或執行額外程式；宿主不支援時，改傳 TXT。更新由使用者主動檢查和確認。
+> 請安裝關係自測 Skill。下載 https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-skill-v1.7.0-preview.1.zip，核對發行頁 SHA-256 後解壓，將 relationship-quiz/SKILL.md 放入宿主支援的 Skill 目錄。安裝後說「開始關係自測」。無需授權碼、API 金鑰或執行額外程式；宿主不支援時，改傳 TXT。更新由使用者主動檢查和確認。
 
 舊檔 relationship-quiz-skill.zip 是 V1.5 歷史包，請勿當成目前版本。
 
 將 [關係自測-GPT提示詞.txt](關係自測-GPT提示詞.txt) 傳到私人對話，也可以把全文貼給 AI。若使用支援 Skill 的助手，直接提供 [SKILL.md](skills/relationship-quiz/SKILL.md) 即可。兩份擇一，不必解壓縮。支援 Skill 的助手可以安裝後重複使用；不支援者只需上傳 TXT。
 
-**直接使用：** [手機精簡提示詞](關係自測-AI-v1.6.1.txt) · [Skill ZIP](relationship-quiz-skill-v1.6.1.zip) · [完整版本 ZIP](relationship-quiz-v1.6.1.zip)。
+**直接使用：** [手機精簡提示詞](關係自測-AI-v1.7.0-preview.1.txt) · [Skill ZIP](relationship-quiz-skill-v1.7.0-preview.1.zip) · [完整版本 ZIP](relationship-quiz-v1.7.0-preview.1.zip)。
 
 - 開場可選單人、雙人各自作答或獨立擇偶。已指定「單人標準」就直接從第一題開始。
 - 在助手能提供互動元件時，按選項作答即可。背景、追問和改答也使用選項。若一次只能顯示少量選項，先選一組，再選具體答案。
@@ -60,12 +60,11 @@
 
 **V1.6 歷史驗證範圍**：建構同步與 30 項 Node.js 自動化測試通過，包括 15,625 種計分組合及 75 次研究輸出順序檢查。真實 Chromium 行動端、ChatGPT／Muse 原生對話元件與雙人私密路由尚需實機驗收；測試案例見 tests/conversations.md。可在已有 Playwright 與 Chromium 的環境執行 `CHROMIUM=/path/to/chromium node tests/browser-smoke.cjs`，無須額外依賴即可執行常規建構與單元測試。歷史 ZIP 不代表 V1.6；最新轉發 TXT 用建構腳本產生。
 
-## V1.6.1 小修版
+## V1.7.0-preview.1 預覽版
 
-- 網頁防重：同位置快速連點（350ms、24 CSS px）只保留第一次有效作答，連點後安靜間隔滿 350ms 可再答；不同位置、鍵盤及明確導航保留原流程。
-- 拒絕失效控制、非標準數字、越界題號和倒序指標事件，防止改答或連點污染回答。
-- 25 題、24 計分題、Q19、五組門檻、隱私、引用及 V1.6 AI 對話入口不變。無新增網路或持久化。
-- Node.js 41 項回歸測試（含 15,625 計分組合）及建構同步通過。真實 iPhone/Safari、輔助技術、原生宿主及雙人路由仍待驗收；這些測試不是實機證據。
-- 舊 ZIP 為歷史版本；本版發行包以檔名 v1.6.1 為準。V1.7 預覽功能另行維護，不包含在此正式版。
+- 包含 A01：僅在私人 AI 報告後由本人自願補充一件事件錨點，不計分，不進共同聊天室；沒有縱向對比功能。
+- 包含 V1.6.1 網頁防重修補（同位置快速連點、跳過、過期控制、改答與索引邊界），網頁仍僅做單人測試，沒有事件錨點。
+- 52 項 Node.js 回歸測試通過（含 15,625 計分組合），建構同步通過；真實 iPhone/Safari、VoiceOver/TalkBack、ChatGPT/Muse 原生及雙人路由尚待驗收。非正式 V1.7，不能當成已實機驗證。
+- V1.6.1 正式 main 保留，預覽版獨立；各舊 ZIP 僅為歷史檔。最新預覽轉發 TXT 與 Skill 由本分支取用。
 
 [版本開發與維護紀錄](DEVELOPMENT.md)

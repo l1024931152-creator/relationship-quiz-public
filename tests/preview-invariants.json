@@ -1,0 +1,10 @@
+{
+  "webSha256": "03f8d97f66495046cdbbe71e9b7aa5425c26c22a01d82aabeed9862b93093d24",
+  "frozenAiFiles": {
+    "skills/relationship-quiz/SKILL.md": "301a4dd505b65d192242059fe03ce78472dfb2123b6d9c326151351586652056",
+    "關係自測-GPT提示詞.txt": "fbb96b59ac3217c424bdc7ba30adcfc36136c09daa7196a26a9c56465ed5f2c7",
+    "關係自測-AI-v1.7.0-preview.1.txt": "cae3f33952d5d5986c4f348e713eed116872fa900d82b5338656a78559e67ae2",
+    "scripts/build.cjs": "e6c47d27cc257d3d76f188c339e092691b93fa3ffceb9c559aa04aec4ff2a85e",
+    "tests/fixtures/anchor-contract.cjs": "f61f227acba9d0a2d98e23a33181c510364765f0ec5372b8e9f5f8730d030797"
+  }
+}
