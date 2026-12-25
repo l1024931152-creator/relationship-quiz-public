@@ -107,7 +107,8 @@ test('go back, correct, finish, cancel edit, edit final answer, reset', () => {
 test('skip all, then answer only three questions', () => {
   const a = start();
   for (let i = 0; i < 25; ++i) a.answer(-1);
-  assert.equal((a.markup().match(/資料不足/g) || []).length, 5);
+  assert.equal((a.markup().match(/class="trend-label">趨勢：資料不足<\/p>/g) || []).length, 5);
+  assert.equal((a.markup().match(/class="score">資料不足<\/span>/g) || []).length, 5);
   assert.doesNotMatch(a.markup(), /NaN|undefined/);
   for (let i = 0; i < 3; ++i) { a.edit(i); a.answer(3); }
   assert.match(a.markup(), /0 \/ 9/);
