@@ -6,20 +6,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = 'skills/relationship-quiz/SKILL.md'
-SKILL_ZIP = 'relationship-quiz-skill.zip'
-RELEASE_ZIP = 'relationship-quiz-v1.5.0.zip'
-FILES = (
-    'README.md', 'index.html', SKILL, '關係自測-GPT提示詞.txt',
-    'scripts/build.cjs', 'scripts/package.py',
-    'tests/quiz.test.cjs', 'tests/conversations.md',
-)
+SKILL_ZIP = 'relationship-quiz-skill-v1.6.1.zip'
+RELEASE_ZIP = 'relationship-quiz-v1.6.1.zip'
+FILES = ('README.md', 'DEVELOPMENT.md', 'index.html', 'skills/relationship-quiz/SKILL.md', '關係自測-GPT提示詞.txt', '關係自測-AI-v1.6.1.txt', 'scripts/build.cjs', 'scripts/package.py', 'tests/quiz.test.cjs', 'tests/browser-smoke.cjs', 'tests/conversations.md', 'tests/baseline-invariants.json', 'tests/interaction-guard.test.cjs')
 
 
 def make_zip(entries):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w') as archive:
         for path, content in sorted(entries.items()):
-            info = zipfile.ZipInfo('relationship-quiz/' + path, (2026, 12, 23, 0, 0, 0))
+            info = zipfile.ZipInfo('relationship-quiz/' + path, (2026, 12, 25, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, content)
@@ -33,7 +29,7 @@ def make_zip(entries):
 
 if __name__ == '__main__':
     subprocess.run(['node', 'scripts/build.cjs', '--check'], cwd=ROOT, check=True)
-    subprocess.run(['node', '--test', 'tests/quiz.test.cjs'], cwd=ROOT, check=True)
+    subprocess.run(['node', '--test', 'tests/quiz.test.cjs', 'tests/interaction-guard.test.cjs'], cwd=ROOT, check=True)
     files = {p: (ROOT / p).read_bytes() for p in FILES}
     files[SKILL_ZIP] = make_zip({'SKILL.md': files[SKILL]})
     release = make_zip(files)

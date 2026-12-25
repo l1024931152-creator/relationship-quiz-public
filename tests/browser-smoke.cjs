@@ -15,7 +15,16 @@ const path=require('node:path');
   await page.goto(source);
   assert.equal(await page.locator('#research').count(),0);
   assert.match(await page.locator('h1').innerText(),/永遠無法/);
-  for(let i=0;i<25;i++)await page.locator('.choice[data-answer="0"]').click();
+  const choiceA=()=>page.locator('.choice[data-answer="0"]');
+  // These two dispatched pointer-style clicks model duplicate delivery on successive cards.
+  const rect=await choiceA().boundingBox();
+  const event={detail:1,clientX:rect.x+rect.width/2,clientY:rect.y+rect.height/2};
+  await choiceA().dispatchEvent('click',event);
+  assert.equal(await page.locator('#count b').innerText(),'02');
+  await choiceA().dispatchEvent('click',event);
+  assert.equal(await page.locator('#count b').innerText(),'02');
+  // Deliberate keyboard activation remains unthrottled.
+  for(let i=1;i<25;i++)await choiceA().press('Enter');
   const scores=()=>page.locator('.result .score').allTextContents();
   const initial=await scores();
   assert.deepEqual(initial,['15 / 15','15 / 15','15 / 15','12 / 12','15 / 15']);
@@ -47,7 +56,7 @@ const path=require('node:path');
   // edit Q1 and compare the same citations with an opposite answer
   await page.getByText('檢視或修改答案',{exact:true}).click();
   await page.locator('.review[data-edit="0"]').click();
-  await page.locator('.choice[data-answer="3"]').click();
+  await page.locator('.choice[data-answer="3"]').press('Enter');
   assert.equal((await scores())[0],'12 / 15');
   await page.locator('#research summary').click();
   await page.locator('#research-topic').selectOption('1');
@@ -58,14 +67,14 @@ const path=require('node:path');
   const before=await scores();
   await page.getByText('檢視或修改答案',{exact:true}).click();
   await page.locator('.review[data-edit="18"]').click();
-  await page.locator('.choice[data-answer="3"]').click();
+  await page.locator('.choice[data-answer="3"]').press('Enter');
   assert.deepEqual(await scores(),before);
   await page.reload();
   assert.match(await page.locator('h1').innerText(),/永遠無法/);
   assert.equal(await page.locator('#research').count(),0);
   assert.deepEqual(requests,[]);
   assert.deepEqual(errors,[]);
-  console.log('PASS mobile 390×844: offline navigation, all A scores, research hidden/collapsed, ≤2 sources, Q18 erratum, Q7/10/11/19 insufficient, Q24 interpretation, no overflow, Q1 A→D citations invariant, Q19 unchanged scores, reload resets, HTTP requests=0, page errors=0.');
+  console.log('PASS mobile 390×844: duplicate pointer-style event guarded, keyboard answers, offline navigation, all A scores, research hidden/collapsed, ≤2 sources, Q18 erratum, Q7/10/11/19 insufficient, Q24 interpretation, no overflow, Q1 A→D citations invariant, Q19 unchanged scores, reload resets, HTTP requests=0, page errors=0.');
   await ctx.close();
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -18,6 +18,7 @@ function start() {
       addEventListener: (type, handler) => { listeners[type] = handler; }
     };
   }
+  elements.panel.contains = () => true; // Adapter dispatches fresh controls only.
   const context = vm.createContext({
     document: {getElementById: id => elements[id]},
     window: {scrollTo() {}, confirm: () => true}
