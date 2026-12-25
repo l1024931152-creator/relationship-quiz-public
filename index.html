@@ -3,115 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14121d">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>關係自測 V1.6.1 · 25 題</title>
+<title>關係自測 V1.6.2 · 25 題</title>
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #14121d; --text: #f9f6ff; --soft: #b8b2ca; --accent: #d2b9ff;
-  --card: #242131; --rule: #3c374d; --lavender: #b398f8;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light dark;
+  --bg: #f5f5f7; --text: #1d1d1f; --soft: #515156; --accent: #0755a5;
+  --card: #fff; --rule: #c8c8ce; --control-rule: #777781; --subtle: #e9e9ee; --selection: #e8f2fc;
+  --primary: #0755a5; --primary-text: #fff; --track: #dadbe1; --fill: #497fae;
+  --safety-bg: #fff0e6; --safety-text: #682b16; --safety-accent: #a13b17;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e; --text: #f5f5f7; --soft: #c0c0c6; --accent: #9dccff;
+    --card: #2c2c2e; --rule: #606067; --control-rule: #96969f; --subtle: #39393d; --selection: #293f54;
+    --primary: #9dccff; --primary-text: #142b41; --track: #505057; --fill: #91bfe7;
+    --safety-bg: #3d2621; --safety-text: #ffe6d8; --safety-accent: #ffab84;
+  }
 }
 * {box-sizing: border-box}
-body {margin: 0; color: var(--text); background: var(--bg) radial-gradient(ellipse at 80% 0%, #2d2346, transparent 440px) no-repeat; min-height: 100vh; min-height: 100svh}
-main {max-width: 592px; margin: auto; padding: max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-header, .row, .line, .nav, .label, .privacy {display: flex; align-items: center; justify-content: space-between; gap: 10px}
-.label {justify-content: start; font-size: 16px; font-weight: 650; letter-spacing: .05em}
-.logo {width: 32px; height: 30px}
-#count {color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums}
-#count b {color: var(--text); font-size: 18px; margin-right: 4px}
+body {margin: 0; color: var(--text); background: var(--bg); min-height: 100vh; min-height: 100svh; overflow-wrap: anywhere}
+main {max-width: 640px; margin: auto; padding: max(24px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+header, .row, .line, .nav, .label, .privacy {display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap}
+header {align-items: baseline}
+.label {justify-content: start; font-size: 1rem; font-weight: 650}
+.logo {width: 28px; height: auto; flex-shrink: 0; color: var(--accent)}
+#count {color: var(--soft); font-size: .875rem; font-variant-numeric: tabular-nums}
+#count b {color: var(--text); font-size: 1.125rem; margin-right: 4px}
 #progress {display: flex; gap: 5px; margin-top: 16px}
-.track {display: block; height: 5px; border-radius: 12px; background: #443f54; overflow: hidden; flex: 1}
-.fill {display: block; background: var(--lavender); height: 100%; border-radius: inherit}
-.stage {position: relative; display: flex; align-items: center; min-height: 78px; margin-top: 15px; gap: 10px; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .05em}
+.track {display: block; height: 5px; border-radius: 12px; background: var(--track); overflow: hidden; flex: 1; min-width: 0}
+.fill {display: block; background: var(--fill); height: 100%; border-radius: inherit}
+.stage {display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 28px; color: var(--soft); font-size: .875rem; font-weight: 600}
 .stage span {font-family: ui-monospace, monospace; font-weight: 400}
-.stage svg {width: 90px; margin-left: auto; flex: none}
-h1 {font-size: clamp(21px,5.8vw,28px); line-height: 1.5; margin: 6px 0 26px; letter-spacing: .01em; text-wrap: pretty}
-h1:focus {outline: none}
-button {font: inherit; border: 0; background: none; color: var(--text); min-height: 48px; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent}
-button, summary {border-radius: 8px}
-button:focus-visible, summary:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px}
-.options {display: grid; gap: 12px}
-.choice {width: 100%; display: flex; align-items: center; gap: 14px; border: 1px solid var(--rule); background: var(--card); border-radius: 16px; padding: 14px 16px; min-height: 66px; text-align: left; font-size: 17px; line-height: 1.5}
-.key {display: grid; place-items: center; border-radius: 10px; font-size: 15px; font-weight: 600; background: #393248; color: var(--accent); width: 36px; height: 36px; flex-shrink: 0}
-.choice.selected, .choice:active {background: #3b2f55; border-color: var(--lavender)}
-.choice.selected .key {color: #20162f; background: var(--accent)}
-.selected::after {content: "✓"; margin-left: auto; color: var(--accent)}
-@media (hover: hover) {.choice:hover {border-color: var(--lavender)} .nav button:hover:not(:disabled) {color: white}}
-.nav {margin-top: 16px; font-size: 15px}
-.nav button {color: var(--accent); min-width: 76px}
-.nav button:first-child {text-align: left}
-.nav button:last-child {text-align: right}
-button:disabled {opacity: .38; cursor: default}
-.privacy {justify-content: center; color: var(--soft); font-size: 13px; margin: 22px 0 0; gap: 6px; line-height: 1.65}
+.stage svg {display: none}
+h1 {font-size: clamp(1.4rem, 1rem + 3.2vw, 2rem); line-height: 1.4; margin: 10px 0 22px; letter-spacing: -.015em; text-wrap: pretty}
+h2 {font-size: 1.25rem; line-height: 1.45; margin: 0; text-wrap: balance}
+h3 {font-size: 1rem; line-height: 1.55; margin: 0}
+button {font: inherit; border: 0; background: none; color: var(--text); min-height: 48px; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; overflow-wrap: anywhere}
+button, summary {border-radius: 10px}
+button:focus-visible, summary:focus-visible, select:focus-visible, h1:focus-visible, a:focus-visible, #key-review:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px}
+.options {display: grid; gap: 10px; grid-template-columns: minmax(0,1fr)}
+.choice {width: 100%; display: flex; align-items: center; gap: 12px; border: 1px solid var(--control-rule); background: var(--card); border-radius: 14px; padding: 14px; min-height: 56px; text-align: left; font-size: 1.0625rem; line-height: 1.5; transition: background-color .2s ease-out, border-color .2s ease-out}
+.key {display: grid; place-items: center; border-radius: 10px; font-size: .9375rem; font-weight: 600; background: var(--subtle); color: var(--accent); min-width: 2.125em; min-height: 2.125em; padding: 4px; flex-shrink: 0}
+.choice.selected, .choice:active {background: var(--selection); border-color: var(--accent)}
+.choice.selected .key {color: var(--primary-text); background: var(--primary)}
+.choice.selected::after {content: "✓"; margin-left: auto; color: var(--accent); flex-shrink:0}
+@media (hover: hover) {.choice:hover {border-color: var(--accent)}}
+.nav {margin-top: 16px; font-size: .9375rem}
+.nav button {color: var(--accent); text-align: left; min-width: 0; max-width:100%}
+.nav button:last-child {text-align: right; margin-left:auto}
+button:disabled {opacity: .45; cursor: default}
+.privacy {justify-content: center; color: var(--soft); font-size: .8125rem; margin: 22px 0 0; gap: 6px; line-height: 1.65}
 .privacy svg {flex-shrink: 0}
-.caption, .result p, .info {font-size: 14px; line-height: 1.75; color: var(--soft)}
-.caption {margin: -14px 0 18px}
-.result {padding: 18px; background: var(--card); border: 1px solid var(--rule); margin-top: 12px; border-radius: 18px}
-h2 {margin: 0}
-.score {font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; font-size: 14px}
-.result p {margin: 6px 0 0; color: #dcd7eb}
-details {margin: 18px 0; border-bottom: 1px solid var(--rule); padding-bottom: 8px}
-summary {cursor: pointer; padding: 12px 0; color: var(--accent)}
-.review {width: 100%; padding: 12px 4px; display: block; border-top: 1px solid var(--rule); text-align: left; line-height: 1.6; font-size: 14px; border-radius: 0}
+.caption, .result p, .info {font-size: .9375rem; line-height: 1.7; color: var(--soft)}
+.caption {margin: -6px 0 18px}
+.safety {margin: 0 0 22px; color: var(--safety-text); background: var(--safety-bg); border: 1px solid var(--safety-accent); border-left: 5px solid var(--safety-accent); border-radius: 12px; padding: 14px}
+.safety h2 {font-size: 1.0625rem; color: var(--safety-text)}
+.safety p {margin: 8px 0 0; font-size: 1rem; line-height: 1.65}
+.safety details {margin: 10px 0 0; border: 0; padding: 0; background: transparent}
+.safety summary {color: var(--safety-text); font-weight: 650; border-top: 1px solid var(--safety-accent)}
+.safety summary:focus-visible {outline-color: var(--safety-accent)}
+.safety-reminder {margin: 20px 0 0; color:var(--safety-text); font-size: .875rem}
+.result {padding: 14px; margin: 0; background: var(--card); border-bottom: 1px solid var(--rule)}
+.result:last-child {border-bottom: 0}
+.score {font-variant-numeric: tabular-nums; color: var(--accent); font-size: .9375rem; font-weight: 650}
+.result p {margin: 6px 0 0; color: var(--soft)}
+details {margin: 14px 0; padding: 0 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px}
+summary {cursor: pointer; padding: 14px 24px 14px 0; color: var(--accent); font-weight: 600; position: relative; display: list-item; list-style: none; min-height: 48px; line-height:1.6}
+summary::-webkit-details-marker {display: none}
+summary::after {content: ''; position:absolute; right:4px; top:1.3em; width: .52em; height:.52em; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .2s ease-out}
+details[open] > summary::after {transform:rotate(225deg)}
+details[open] > summary {margin-bottom: 8px}
+details > div:last-child, details > p:last-child {margin-bottom: 14px}
+.review {width: 100%; padding: 12px 4px; display: block; border-top: 1px solid var(--rule); text-align: left; line-height: 1.6; font-size: .9375rem; border-radius: 0}
 .review span {display: block; color: var(--accent); margin-top: 5px}
-.restart {color: #20172f; background: var(--accent); width: 100%; border-radius: 14px; font-weight: 650; min-height: 52px}
+.restart {color: var(--primary-text); background: var(--primary); width: 100%; border-radius: 14px; font-weight: 650; min-height: 56px; padding: 12px}
 .sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
-.version {font: 12px ui-monospace, monospace; color: var(--soft); letter-spacing: .03em}
-h2 {font-size: 19px; line-height: 1.5; text-wrap: balance}
-h3 {font-size: 16px; line-height: 1.55; margin: 0}
-h2 span {color: var(--accent); font: 16px ui-monospace, monospace; margin-left: .3em}
+.version {font: .75rem ui-monospace, monospace; color: var(--soft)}
 .info {margin: 5px 0 10px}
-.key-list {margin-top: 24px}
-.check {border: 1px solid #534464; padding: 0 16px; background: #2d253b; border-radius: 16px; margin: 10px 0}
-.check summary {position: relative; display: block; list-style: none; padding: 16px 28px 16px 0; font-size: 15px; line-height: 1.5}
-.check summary::-webkit-details-marker {display: none}
-.check summary::after {content: '＋'; right: 0; top: calc(50% - 14px); position: absolute; font-size: 18px}
-.check[open] summary::after {content: '−'}
-.check summary strong {display: block; color: var(--text); font-size: 17px; font-weight: 600; margin-top: 4px}
-.check p {color: #e2dcec; font-size: 15px; line-height: 1.7; margin: 0 0 14px}
-.check .paired {border-left: 2px solid var(--lavender); padding-left: 12px; color: #cfc8dc; font-size: 14px}
+.key-list {margin-top: 28px}
+.check {margin: 10px 0}
+.check summary strong {display: block; color: var(--text); font-size: 1rem; font-weight: 600; margin-top: 4px}
+.check p {color: var(--soft); font-size: .9375rem; line-height: 1.7; margin: 0 0 14px}
+.check .paired {border-left: 2px solid var(--fill); padding-left: 12px}
 .check .paired b {color: var(--text); font-weight: 550}
-.check .prompt {color: #f7e4ce}
-.reflect {padding: 14px 0; border-top: 1px solid #50445f}
-.reflect p {font-size: 14px; margin-bottom: 10px}
-.reflect .reply {color: #dfcdfc; margin: 10px 0 0}
+.check .prompt {color: var(--text); font-weight: 550}
+.reflect {padding: 12px 0; border-top: 1px solid var(--rule)}
+.reflect p {margin-bottom: 10px}
+.reflect .reply {color: var(--accent); margin: 10px 0 0}
 .reply:empty {display: none}
 .pills {display: flex; flex-wrap: wrap; gap: 8px}
-.pills button {font-size: 14px; min-height: 44px; padding: 7px 12px; color: #f3e8ff; border: 1px solid #786a91; border-radius: 14px}
-.pills button[aria-pressed="true"] {background: var(--accent); border-color: var(--accent); color: #20172f}
+.pills button {font-size: .9375rem; min-height: 44px; padding: 8px 12px; color: var(--accent); border: 1px solid var(--control-rule); border-radius: 12px; max-width: 100%}
+.pills button[aria-pressed="true"] {background: var(--primary); border-color: var(--primary); color: var(--primary-text)}
 .pills button[aria-pressed="true"]::before {content: '✓ '; font-weight: 700}
-.change {display: block; font-size: 14px; color: var(--accent); margin: -6px 0 4px; padding: 0 3px}
-.results-heading {margin-top: 28px}
+.change {display: block; font-size: .9375rem; color: var(--accent); margin: 0 0 4px; padding: 0 3px}
+.results-heading {margin-top: 22px}
 .muted, .result .muted {color: var(--soft)}
-.result .notice {color: #ebcfad; font-size: 14px}
+.result .notice {color: var(--text); font-size: .9375rem}
 .result .track {margin: 10px 0}
+.overview {border: 1px solid var(--rule); background: var(--card); border-radius: 16px; padding: 0 14px; margin: 14px 0 28px}
+.overview-row {padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; grid-template-columns:minmax(0,1fr)}
+.overview-row:last-child {border-bottom:0}
+.overview-row p {margin:0; color: var(--soft); font-size:.9375rem}
+.overview-row .trend-label {font-weight: 600; color: var(--text)}
+.overview-row .key-link {display:block;color:var(--accent);text-decoration:underline;text-underline-offset:.15em;padding:8px 0;min-height:44px;font-size:.9375rem;line-height:1.6}
+.trend-indicator {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; max-width: 160px; width:100%; margin-top:4px}
+.trend-indicator span {height:6px; background:var(--track); border-radius:4px}
+.trend-indicator .active {background:var(--fill)}
+.score-details .result:first-of-type {border-top: 1px solid var(--rule)}
 .motive {padding: 20px 2px 0}
-.motive h2 {font-size: 16px; color: var(--accent)}
-.motive p {margin: 7px 0 4px; font-size: 16px; line-height: 1.6}
-.motive span {color: var(--soft); font-size: 14px; line-height: 1.7}
+.motive h2 {font-size: 1rem; color: var(--accent)}
+.motive p {margin: 7px 0 4px; font-size: 1rem; line-height: 1.6}
+.motive span {color: var(--soft); font-size: .9375rem; line-height: 1.7}
 @media (max-width: 420px) {
-  .stage svg {width: 68px}
-  .check, .result {padding-left: 14px; padding-right: 14px}
-  .pills {gap: 6px}
-  .pills button {padding-left: 9px; padding-right: 9px}
+  main {padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .check, .safety, .overview, .score-details {padding-left:12px;padding-right:12px}
+  .result {padding-left:4px;padding-right:4px}
 }
-@media (max-height: 720px), (max-width: 350px) {
-  main {padding-top: max(14px,env(safe-area-inset-top))}
-  .stage {min-height: 50px; margin-top: 10px}
-  .stage svg {width: 66px}
-  .choice {min-height: 56px; padding: 10px 12px; font-size: 16px}
-  .options {gap: 9px}
-  h1 {margin-bottom: 18px}
-  .privacy, .nav {margin-top: 8px}
+@media (max-width: 350px) {
+  .choice {padding: 10px; gap: 8px}
+  .nav button {text-align:left; margin-left:0}
+  .nav button:last-child {margin-left:auto}
 }
-@media (min-width: 700px) {main {padding-top: 6vh} .stage {margin-top: 34px}}
-#research-topic {display:block; width:100%; max-width:100%; margin:12px 0; min-height:48px; font:inherit; color:var(--text); background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:8px}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {transition:none !important;scroll-behavior:auto !important;animation:none !important}
+}
+#research-topic {display:block; width:100%; max-width:100%; margin:12px 0; min-height:48px; font:inherit; color:var(--text); background:var(--card); border:1px solid var(--control-rule); border-radius:8px; padding:8px}
 .research-source {border-top:1px solid var(--rule); padding:10px 0; overflow-wrap:anywhere}
-.research-source h3 {margin-bottom:8px; font-size:15px}
-.research-source p {font-size:14px; line-height:1.6}
+.research-source h3 {margin-bottom:8px; font-size:1rem}
+.research-source p {font-size:.9375rem; line-height:1.6}
 </style>
 </head>
 <body>
@@ -119,8 +144,8 @@ h2 span {color: var(--accent); font: 16px ui-monospace, monospace; margin-left: 
   <header>
     <div class="label">
       <svg class="logo" viewBox="0 0 36 32" fill="none" stroke-width="2.5" aria-hidden="true">
-        <circle cx="12.5" cy="16" r="10.5" stroke="#c4a7fa"/><circle cx="23.5" cy="16" r="10.5" stroke="#f3dadd"/>
-      </svg>關係自測 <span class="version">V1.6.1</span>
+        <circle cx="12.5" cy="16" r="10.5" stroke="currentColor"/><circle cx="23.5" cy="16" r="10.5" stroke="currentColor" opacity=".65"/>
+      </svg>關係自測 <span class="version">V1.6.2</span>
     </div>
     <div id="count"></div>
   </header>
@@ -149,7 +174,6 @@ h2 span {color: var(--accent); font: 16px ui-monospace, monospace; margin-left: 
       <rect x="2" y="7" width="12" height="9" rx="2"/><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M8 10v3"/>
     </svg>答案只留在本頁，重新整理即清除
   </footer>
-  <p class="info">若出現暴力、威脅、強迫或控制，請停止作答，優先確保安全並尋求可信支持；不鼓勵冒險對質。</p>
 </main>
 <script>
 'use strict';
@@ -240,6 +264,18 @@ function track(fraction) {
   return `<span class="track"><span class="fill" style="width:${fraction * 100}%"></span></span>`;
 }
 
+// The warning is always visible when the questionnaire opens and before report trends.
+// Details use native disclosure semantics, keeping keyboard focus on the summary.
+function safetyMarkup() {
+  return `<aside class="safety" aria-labelledby="safety-title">
+    <h2 id="safety-title">安全優先</h2>
+    <p>若有暴力、威脅、強迫、跟蹤或控制，請暫停測驗，優先確保安全並尋求可信支持。不要冒險對質或用高分淡化危險。</p>
+    <details><summary aria-controls="safety-help">查看求助資源與安全說明</summary>
+      <div id="safety-help"><p>如果面臨即時危險，請在安全的情況下離開危險環境，並聯絡所在地的緊急服務。也可在安全的裝置上查找當地家暴支援機構，或聯絡信任的人。這份自測不能評估危險程度，也不要求你向任何人分享結果。</p></div>
+    </details>
+  </aside>`;
+}
+
 function renderQuestion() {
   const [question, ...choices] = questions[index];
   const picked = answerList[index];
@@ -254,11 +290,13 @@ function renderQuestion() {
   panel.innerHTML = `
     <h1 tabindex="-1"> <span class="sr-only">第 ${index + 1} 題，</span>${escapeText(question)}</h1>
     ${lead}
+    ${index === 0 ? safetyMarkup() : ''}
     <div class="options">${options}</div>
     <nav class="nav" aria-label="切換題目">
       <button id="back" ${!editing && index === 0 ? 'disabled' : ''}>${back}</button>
       <button id="skip" data-answer="-1">${picked === SKIP ? '已跳過 · ' : ''}${skip} ›</button>
-    </nav>`;
+    </nav>
+    ${index !== 0 ? '<p class="safety-reminder">若出現暴力、威脅、強迫、跟蹤或控制，請暫停作答，優先確保安全並尋求可信支持；不鼓勵冒險對質。</p>' : ''}`;
 }
 
 function choiceText(n) {
@@ -305,15 +343,27 @@ function renderKeys() {
   }
   const items = keys.map(n => {
     const [topic, prompt] = keyPrompts[n];
-    return `<details class="check" data-key="${n}" ${keys.length === 1 ? 'open' : ''}>
-      <summary><span>Q${n} · ${escapeText(topic)}</span><strong>${choiceText(n)}</strong></summary>
+    return `<details class="check" data-key="${n}">
+      <summary><span>Q${n} · ${escapeText(topic)} · 核對具體情境</span><strong>${choiceText(n)}</strong></summary>
       <p>${escapeText(questions[n - 1][0])}</p>${pairedAnswer(n)}
       <p class="prompt">${escapeText(prompt)}</p>${reflection(n)}
       <button class="change" data-edit="${n - 1}">修改第 ${n} 題</button>
     </details>`;
   }).join('');
-  return `<section class="key-list"><h2>值得再想想的回答 <span>${keys.length}</span></h2>
+  return `<section class="key-list" id="key-review" tabindex="-1"><h2>值得再想想的回答 <span>${keys.length}</span></h2>
     <p class="info">展開核對具體情境。補充的感受可略過，也不改變分數。</p>${items}</section>`;
+}
+
+function overviewRow(title, group) {
+  const start = group * PER_SECTION;
+  const { score, note } = scoreSection(answerList.slice(start, start + PER_SECTION), group);
+  const trend = score === null ? '資料不足' : trends[note];
+  const hasKey = keyAnswers(answerList).some(n => n > start && n <= start + PER_SECTION);
+  const keyLink = hasKey ? '<a class="key-link" href="#key-review">本組另有關鍵回答待核對</a>' : '';
+  const indicator = score === null ? '' : `<div class="trend-indicator" aria-hidden="true">${[2, 1, 0].map(n => `<span class="${note === n ? 'active' : ''}"></span>`).join('')}</div>`;
+  return `<div class="overview-row" data-overview-group="${group + 1}">
+    <h3>${title}</h3><p class="trend-label">趨勢：${trend}</p>
+    ${indicator}${keyLink}</div>`;
 }
 
 function sectionCard(title, group) {
@@ -333,7 +383,7 @@ function sectionCard(title, group) {
     ? `<p class="muted">${missing.join('、')} 未納入，相關內容仍待確認。</p>` : '';
   return `<article class="result" data-group="${group + 1}">
     <div class="line"><h3>${title}</h3><span class="score">${value}</span></div>
-    ${bar}<p>${trend} <span class="muted">· 計分題已答 ${count}/${number}</span></p>
+    ${bar ? `<div aria-hidden="true">${bar}</div>` : ''}<p>${trend} <span class="muted">· 計分題已答 ${count}/${number}</span></p>
     ${noteText}${skipText}</article>`;
 }
 
@@ -371,11 +421,17 @@ function renderReport() {
   const motive = answered(answerList[MOTIVE - 1]) ? choiceText(MOTIVE) : '已跳過，動機未知';
   panel.innerHTML = `
     <h1 tabindex="-1">你的關係自測結果</h1>
+    ${safetyMarkup()}
     <p class="caption">已回答 ${completed} 題，跳過 ${total - completed} 題。結果只整理你的經驗與感受，無法判定對方的動機。</p>
+    <section aria-labelledby="overview-heading"><h2 id="overview-heading" class="results-heading">五個面向 · 趨勢總覽</h2>
+      <p class="info">這是各組已答題目的定性概覽，並非排名或去留判斷。個別回答仍然重要。</p>
+      <div class="overview">${sections.map(overviewRow).join('')}</div>
+    </section>
     ${renderKeys()}
-    <h2 class="results-heading">五個面向</h2>
-    <p class="info">分數描述這組已答題目的整體傾向，個別回答仍然重要。</p>
-    ${sections.map(sectionCard).join('')}
+    <details class="score-details" id="raw-scores"><summary aria-controls="score-content">查看本人原始分數</summary>
+      <div id="score-content"><p class="info">各組分別核對，不加總。跳過的題目不計分。</p>
+      ${sections.map(sectionCard).join('')}</div>
+    </details>
     <section class="motive"><h2>Q19 · 最捨不得的事</h2>
       <p>${motive}</p><span>動機單獨記錄，四個選項都不計分。</span></section>
     <details><summary>檢視或修改答案</summary>${review}</details>
@@ -385,7 +441,7 @@ function renderReport() {
       <p class="info">在 ${Object.keys(keyPrompts).map(n => 'Q' + n).join('、')} 選 C 或 D 時會有獨立提示。沒有觸發提示也不能代表沒有分歧。</p>
       <p class="info">這份自評未經心理量表驗證，各組不相加，也沒有及格線。</p>
     </details>
-    <p class="info">這是關係自我反思，不能預測幸福率、分手機率或十年結果。若有暴力、威脅、強迫、跟蹤或控制，暫停測驗，優先確保安全並尋求可信支持；不要冒險對質或用高分淡化危險。</p>
+    <p class="info">這是關係自我反思，不能預測幸福率、分手機率或十年結果。</p>
     ${renderResearch()}
     <button class="restart" id="restart">清除答案，重新測驗</button>`;
 }

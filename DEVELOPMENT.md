@@ -9,7 +9,13 @@
 - 新增 MIT 授權，更新 README 展示與安裝入口。
 - 整理歷史安裝包至 archive/，保留舊版資料。
 
-## V1.6.1 · 正式版
+## V1.6.2 · 正式版
+
+- 網頁介面新增系統淺／深色、清晰焦點及可縮放排版，參考 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) 與 [WCAG 2.2](https://www.w3.org/TR/WCAG22/)。
+- 首題與結果頁前置安全提醒；五組定性概覽及關鍵回答提示，原始分數與反例可按需查看。
+- 題庫、計分、防重、隱私、離線模式與 AI Skill 保持不變。
+
+## V1.6.1
 
 - 修補網頁快速連點、失效控制、改答索引及輸入邊界；維持原有作答規則。
 
