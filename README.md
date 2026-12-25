@@ -1,22 +1,24 @@
 # 關係自測 · Relationship Quiz
 
-**用 25 道題整理對一段關係的真實感受與長期意願。**
+<p align="center"><img src="docs/hero.svg" alt="關係自測：25 道固定題、五組反思面向、不設總分" width="720"></p>
 
-[![V1.7 預覽](docs/badge-version.svg)](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.7.0-preview.1) [![自動測試 52/52 通過](docs/badge-tests.svg)](#版本與驗證) [![MIT License](docs/badge-license.svg)](LICENSE)
+**V1.7.0-preview.1 · 預覽版**　|　**52/52 自動測試通過**　|　[MIT 授權](LICENSE)
 
-從親密接觸以外的吸引力、精神情緒契合、日常相處、投入與長期意願出發，做一份有界線的自我反思。**不作診斷、不提供總分或配對率。**
+一份用來整理關係感受與長期意願的自我反思工具。尊重你的選擇，也保留尚未釐清的問題。不作診斷、不評定伴侶價值。
 
-> **預覽版**：包含 A01 事件錨點；尚未完成實機驗收，不取代 [V1.6.1 正式版](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.6.1)。
+> **這是功能預覽，不取代 [正式版](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.6.1)。** A01 僅用於私人 AI 對話，自願補充事件。尚待實機驗收。
 
-[快速開始](#快速開始) · [功能亮點](#功能亮點) · [如何解讀回答](#如何解讀回答) · [五組計分](#五組計分) · [隱私](#模式與隱私) · [版本與驗證](#版本與驗證)
+[開始使用](#開始使用)　·　[五組計分](#五組計分)　·　[模式與隱私](#模式與隱私)　·　[版本與驗證](#版本與驗證)
 
-## 快速開始
+---
 
-### 1. 支援 Skill 的 AI 助手
+## 開始使用
 
-[下載 v1.7.0-preview.1 Skill ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-skill-v1.7.0-preview.1.zip) · [SHA-256 校驗檔](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/SHA256SUMS.txt)
+### 使用你的 AI 助手。
 
-複製下面的安裝提示，傳給你的 Agent：
+支援 Skill 的 Agent，只需安裝一次。
+
+**[下載 Skill ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-skill-v1.7.0-preview.1.zip)**　·　[核對 SHA-256](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/SHA256SUMS.txt)
 
 ```text
 請安裝關係自測 Skill：
@@ -25,29 +27,39 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/downloa
 安裝完成後，輸入「開始關係自測」。
 ```
 
-解壓後只有 `relationship-quiz/SKILL.md`，不須授權碼、API Key 或額外執行程式。更新由本人主動檢查並確認。你也可以直接提供 [SKILL.md](skills/relationship-quiz/SKILL.md)。
+無需 API Key、授權碼或額外執行程式。也可以直接使用 [SKILL.md](skills/relationship-quiz/SKILL.md)，更新由你主動檢查。
 
-### 2. 一般 AI 對話
+### 用一般 AI 對話。
 
-直接上傳 [手機精簡 TXT](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-ai-v1.7.0-preview.1.txt) 或 [完整提示詞](關係自測-GPT提示詞.txt)，並說「開始關係自測」。
+下載 [手機精簡 TXT](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-ai-v1.7.0-preview.1.txt) 或 [完整提示詞](關係自測-GPT提示詞.txt)，傳給 AI 後說「開始關係自測」。
 
-### 3. 獨立網頁
+### 在網頁獨立作答。
 
-[下載完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-v1.7.0-preview.1.zip)，解壓後開啟 `index.html`。網頁僅支援單人自測，無需連網或額外服務。
+下載 [完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-v1.7.0-preview.1.zip)，解壓後開啟 `index.html`。網頁僅支援單人自測，無需連網或額外服務。
 
-> 如果要進行雙人測試，建議各自在私人對話中作答，再自願分享本人核准的摘要。AI 宿主的私密路由仍待驗收。
+---
 
-## 功能亮點
+## 一段關係，五種視角。
 
-![四步反思流程：選擇模式、逐題作答、查看五組趨勢、反思與核對](docs/workflow.svg)
+每次只答一題。可以跳過、改答或重來。
 
-- **25 道固定題**：逐題作答、可跳過、修改與重開；Q19 只記錄動機。
-- **五組趨勢**：沒有總分、配對率或及格線；重要答案可對照反例及其他合理解釋。
-- **AI 私人報告**：可選標準／個人化、智慧追問與伴侶適配畫像；研究依據由本人選擇查看。
-- **最小資料使用**：網頁答案留在頁面記憶體；AI 對話須了解宿主如何處理紀錄。
-- **預覽 A01 事件錨點**：僅私人 AI 報告後自願補充一件具體事件，不計分、無縱向對比或網頁錨點。
+| 面向 | 回顧的內容 |
+| --- | --- |
+| 親密接觸以外的吸引力 | 拿開身體吸引，看見其他喜歡 |
+| 精神與情緒契合 | 交流、理解與支持 |
+| 日常生活與成長 | 相處、分工與共同成長 |
+| 放下過往投入後的意願 | 不以歷史投入代替現在的選擇 |
+| 長期相處意願 | 對未來相處的感受 |
 
-### 作答與互動
+**不只有答案，還有脈絡。** 重要答案可核對反例、合理解釋與公開研究依據；沒有證據的部分保留未知。
+
+**隱私，由你掌握。** 個人化需本人同意。網頁不連接 AI；雙人模式建議各自在私人對話作答，只分享本人核准的摘要。AI 宿主的答案隔離實機驗收尚未完成。
+
+**預覽 A01。** 私人 AI 報告後自願補充事件錨點，不計分；不包含縱向比較或網頁事件錨點。
+
+---
+
+## 作答與互動
 
 - 開場可選單人、雙人各自作答或獨立擇偶。已指定「單人標準」就直接從第一題開始。
 - 在助手能提供互動元件時，按選項作答即可。背景、追問和改答也使用選項。若一次只能顯示少量選項，先選一組，再選具體答案。
@@ -104,7 +116,7 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/downloa
 - 52 項 Node.js 回歸測試通過（含 15,625 計分組合），建構同步通過；真實 iPhone/Safari、VoiceOver/TalkBack、ChatGPT/Muse 原生及雙人路由尚待驗收。非正式 V1.7，不能當成已實機驗證。
 - V1.6.1 正式 main 保留，預覽版獨立；各舊 ZIP 僅為歷史檔。最新預覽轉發 TXT 與 Skill 由本分支取用。
 
-[版本開發與維護紀錄](DEVELOPMENT.md)
+[完整版本紀錄與公開研究依據](DEVELOPMENT.md)
 
 ## 授權
 
