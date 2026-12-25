@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="title desc">
+<title id="title">關係自測，讓感受有跡可循</title><desc id="desc">25 題、五組反思面向、不設總分。</desc>
+<defs><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5f5f7"/><stop offset="100%" stop-color="#eaf1fb"/></linearGradient></defs>
+<rect width="720" height="350" rx="30" fill="url(#wash)"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif" text-anchor="middle">
+<text x="360" y="65" font-size="21" font-weight="600" letter-spacing="1" fill="#1473e6">RELATIONSHIP QUIZ</text>
+<text x="360" y="124" font-size="49" font-weight="700" fill="#1d1d1f">看清感受。</text>
+<text x="360" y="179" font-size="49" font-weight="700" fill="#1d1d1f">理解關係。</text>
+<text x="360" y="215" font-size="21" fill="#515154">一段關係，值得認真回顧。</text>
+<path d="M64 239H656" stroke="#d2d2d7" stroke-width="1.2"/>
+<g font-weight="700" fill="#1d1d1f" font-size="38"><text x="140" y="287">25</text><text x="360" y="287">5</text><text x="580" y="287">—</text></g>
+<g fill="#515154" font-size="18"><text x="140" y="315">固定題</text><text x="360" y="315">反思面向</text><text x="580" y="315">不設總分</text></g>
+</g></svg>
