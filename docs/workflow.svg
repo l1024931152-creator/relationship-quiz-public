@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="224" viewBox="0 0 560 224" role="img" aria-labelledby="title desc">
+<title id="title">關係自測四步反思流程</title><desc id="desc">選擇模式、逐題作答、查看五組趨勢、反思與自願核對。</desc>
+<rect x="1" y="1" width="558" height="222" rx="16" fill="#f1f5f9" stroke="#cbd5e1"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" fill="#172554">
+<rect x="16" y="17" width="252" height="84" rx="12" fill="#fff" stroke="#cbd5e1"/><circle cx="43" cy="59" r="16" fill="#1d4ed8"/><text x="43" y="65" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">1</text><text x="69" y="53" font-weight="700">選擇模式</text><text x="69" y="77" font-size="14" fill="#475569">單人／雙人／擇偶</text>
+<rect x="292" y="17" width="252" height="84" rx="12" fill="#fff" stroke="#cbd5e1"/><circle cx="319" cy="59" r="16" fill="#1d4ed8"/><text x="319" y="65" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">2</text><text x="345" y="53" font-weight="700">逐題作答</text><text x="345" y="77" font-size="14" fill="#475569">25 題，可跳過與改答</text>
+<rect x="16" y="123" width="252" height="84" rx="12" fill="#fff" stroke="#cbd5e1"/><circle cx="43" cy="165" r="16" fill="#0f766e"/><text x="43" y="171" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">3</text><text x="69" y="159" font-weight="700">查看五組趨勢</text><text x="69" y="183" font-size="14" fill="#475569">無總分、無配對率</text>
+<rect x="292" y="123" width="252" height="84" rx="12" fill="#fff" stroke="#cbd5e1"/><circle cx="319" cy="165" r="16" fill="#0f766e"/><text x="319" y="171" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">4</text><text x="345" y="159" font-weight="700">反思與核對</text><text x="345" y="183" font-size="14" fill="#475569">本人自願、保留未知</text>
+</g></svg>

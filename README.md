@@ -1,25 +1,60 @@
-# 關係自測 V1.7.0-preview.1｜預覽版（V1.6 題庫）
+# 關係自測 · Relationship Quiz
 
-用 25 道題回顧一段關係。可以從親密接觸以外的吸引力、情緒支持、生活分工、過去投入和長期意願，分別整理自己的感受。每次只答一題，允許跳過、回頭修改和重新開始。
+**用 25 道題整理對一段關係的真實感受與長期意願。**
 
-## 發給 AI 助手
+[![V1.7 預覽](docs/badge-version.svg)](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.7.0-preview.1) [![自動測試 52/52 通過](docs/badge-tests.svg)](#版本與驗證) [![MIT License](docs/badge-license.svg)](LICENSE)
 
-**一句話安裝（支援 Skill 的 Agent）**：
+從親密接觸以外的吸引力、精神情緒契合、日常相處、投入與長期意願出發，做一份有界線的自我反思。**不作診斷、不提供總分或配對率。**
 
-> 請安裝關係自測 Skill。下載 https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-skill-v1.7.0-preview.1.zip，核對發行頁 SHA-256 後解壓，將 relationship-quiz/SKILL.md 放入宿主支援的 Skill 目錄。安裝後說「開始關係自測」。無需授權碼、API 金鑰或執行額外程式；宿主不支援時，改傳 TXT。更新由使用者主動檢查和確認。
+> **預覽版**：包含 A01 事件錨點；尚未完成實機驗收，不取代 [V1.6.1 正式版](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.6.1)。
 
-舊檔 relationship-quiz-skill.zip 是 V1.5 歷史包，請勿當成目前版本。
+[快速開始](#快速開始) · [功能亮點](#功能亮點) · [如何解讀回答](#如何解讀回答) · [五組計分](#五組計分) · [隱私](#模式與隱私) · [版本與驗證](#版本與驗證)
 
-將 [關係自測-GPT提示詞.txt](關係自測-GPT提示詞.txt) 傳到私人對話，也可以把全文貼給 AI。若使用支援 Skill 的助手，直接提供 [SKILL.md](skills/relationship-quiz/SKILL.md) 即可。兩份擇一，不必解壓縮。支援 Skill 的助手可以安裝後重複使用；不支援者只需上傳 TXT。
+## 快速開始
 
-**直接使用：** [手機精簡提示詞](關係自測-AI-v1.7.0-preview.1.txt) · [Skill ZIP](relationship-quiz-skill-v1.7.0-preview.1.zip) · [完整版本 ZIP](relationship-quiz-v1.7.0-preview.1.zip)。
+### 1. 支援 Skill 的 AI 助手
+
+[下載 v1.7.0-preview.1 Skill ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-skill-v1.7.0-preview.1.zip) · [SHA-256 校驗檔](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/SHA256SUMS.txt)
+
+複製下面的安裝提示，傳給你的 Agent：
+
+```text
+請安裝關係自測 Skill：
+https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-skill-v1.7.0-preview.1.zip
+核對 SHA-256，依宿主支援方式安裝。
+安裝完成後，輸入「開始關係自測」。
+```
+
+解壓後只有 `relationship-quiz/SKILL.md`，不須授權碼、API Key 或額外執行程式。更新由本人主動檢查並確認。你也可以直接提供 [SKILL.md](skills/relationship-quiz/SKILL.md)。
+
+### 2. 一般 AI 對話
+
+直接上傳 [手機精簡 TXT](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-ai-v1.7.0-preview.1.txt) 或 [完整提示詞](關係自測-GPT提示詞.txt)，並說「開始關係自測」。
+
+### 3. 獨立網頁
+
+[下載完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.7.0-preview.1/relationship-quiz-v1.7.0-preview.1.zip)，解壓後開啟 `index.html`。網頁僅支援單人自測，無需連網或額外服務。
+
+> 如果要進行雙人測試，建議各自在私人對話中作答，再自願分享本人核准的摘要。AI 宿主的私密路由仍待驗收。
+
+## 功能亮點
+
+![四步反思流程：選擇模式、逐題作答、查看五組趨勢、反思與核對](docs/workflow.svg)
+
+- **25 道固定題**：逐題作答、可跳過、修改與重開；Q19 只記錄動機。
+- **五組趨勢**：沒有總分、配對率或及格線；重要答案可對照反例及其他合理解釋。
+- **AI 私人報告**：可選標準／個人化、智慧追問與伴侶適配畫像；研究依據由本人選擇查看。
+- **最小資料使用**：網頁答案留在頁面記憶體；AI 對話須了解宿主如何處理紀錄。
+- **預覽 A01 事件錨點**：僅私人 AI 報告後自願補充一件具體事件，不計分、無縱向對比或網頁錨點。
+
+### 作答與互動
 
 - 開場可選單人、雙人各自作答或獨立擇偶。已指定「單人標準」就直接從第一題開始。
 - 在助手能提供互動元件時，按選項作答即可。背景、追問和改答也使用選項。若一次只能顯示少量選項，先選一組，再選具體答案。
 - 在 D 選項下方的「自訂回答」文字框直接填寫，或點原生「其他」在同一張卡內展開。輸入時不會把按鍵名稱當成答案。可選擇對應的固定答案，或只保留文字。只留文字計入作答進度，不計分。取消不會清掉舊答案。報告後可用「自訂輸出」指定想深入的部分。
 - 實際欄位由接收端 AI 提供。若無法在原題卡內輸入，請直接在聊天欄輸入內容，省去先傳送「自訂回答」的步驟。純文字助手也可回數字 1–4 選 A–D、0 跳過、8 上一題或 9 更多。
 
-## V1.5 如何解讀回答
+## 如何解讀回答
 
 **先看具體的選擇，再讀各組趨勢。** 例如最後五題同樣得到 12/15，仍可能有不同的重點。
 
@@ -46,13 +81,15 @@
 
 第四組的分母已改變，請勿直接與 V1.4 或更早版本比較。分組和門檻僅用於自我反思，未經心理量表驗證。沒有總分、及格線或配對率。測驗無法判定另一個人的動機，也不宜單靠結果決定去留。
 
-## 模式和隱私
+## 模式與隱私
 
 **網頁版**只做單人自測。答案和核對記錄留在頁面記憶體，重新整理或按「清除答案，重新測驗」即可清空。網頁不連接 AI，不上傳答案，也沒有分析追蹤或第三方程式碼。
 
 **對話版**支援標準或個人化題目、動態追問、伴侶適配畫像及無指定對象的獨立擇偶模式。雙人測試建議各自在私人對話獨立作答，再自願分享本人核准的摘要。預設省略精確分數、逐題答案和私人事件。請先了解使用的 AI 服務如何處理對話紀錄，避免輸入可識別個人的資料。
 
-## V1.6 更新
+## 版本與驗證
+
+### V1.6 歷史更新
 
 - 網頁與 AI 對話版均新增可選的「研究依據」：14 筆固定公開學術來源及 25 題解讀界線，預設不展示；本人選題後最多兩筆，標示支持的概念、適用程度、來源識別碼、限制及核實狀態，缺乏證據則如實提示。
 - 私人報告依「原回答或事件 → 其他合理解釋 → 已知／未知」呈現。研究不參與計分，不代替安全處理，不推定個人動機或未來結果。
@@ -60,7 +97,7 @@
 
 **V1.6 歷史驗證範圍**：建構同步與 30 項 Node.js 自動化測試通過，包括 15,625 種計分組合及 75 次研究輸出順序檢查。真實 Chromium 行動端、ChatGPT／Muse 原生對話元件與雙人私密路由尚需實機驗收；測試案例見 tests/conversations.md。可在已有 Playwright 與 Chromium 的環境執行 `CHROMIUM=/path/to/chromium node tests/browser-smoke.cjs`，無須額外依賴即可執行常規建構與單元測試。歷史 ZIP 不代表 V1.6；最新轉發 TXT 用建構腳本產生。
 
-## V1.7.0-preview.1 預覽版
+### V1.7.0-preview.1 預覽版
 
 - 包含 A01：僅在私人 AI 報告後由本人自願補充一件事件錨點，不計分，不進共同聊天室；沒有縱向對比功能。
 - 包含 V1.6.1 網頁防重修補（同位置快速連點、跳過、過期控制、改答與索引邊界），網頁仍僅做單人測試，沒有事件錨點。
@@ -68,3 +105,7 @@
 - V1.6.1 正式 main 保留，預覽版獨立；各舊 ZIP 僅為歷史檔。最新預覽轉發 TXT 與 Skill 由本分支取用。
 
 [版本開發與維護紀錄](DEVELOPMENT.md)
+
+## 授權
+
+本專案採 [MIT License](LICENSE)。原有版本標籤與發行資產為歷史快照，不因本次文件整理而重新發布。
