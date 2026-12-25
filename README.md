@@ -2,40 +2,42 @@
 
 <p align="center"><img src="docs/hero.svg" alt="關係自測：25 道固定題、五組反思面向、不設總分" width="720"></p>
 
-**V1.6.1 · 正式版**　|　**41/41 自動測試通過**　|　[MIT 授權](LICENSE)
+一份幫你整理關係感受與長期意願的自我反思工具。尊重你的選擇，也保留尚未釐清的問題。
 
-一份用來整理關係感受與長期意願的自我反思工具。尊重你的選擇，也保留尚未釐清的問題。不作診斷、不評定伴侶價值。
+不作診斷，不評定伴侶價值。
 
-**[取得最新正式版本](https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest)**　·　[探索 V1.7 預覽](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.7.0-preview.1)（非正式）
-
-[開始使用](#開始使用)　·　[五組計分](#五組計分)　·　[模式與隱私](#模式與隱私)　·　[版本與驗證](#版本與驗證)
+**[開始使用](#開始使用)**　·　[取得最新正式版](https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest)
 
 ---
 
+[五種視角](#一段關係五種視角)　·　[五組計分](#五組計分)　·　[模式與隱私](#模式與隱私)　·　[版本與驗證](#版本與驗證)
+
 ## 開始使用
 
-### 使用你的 AI 助手。
+依你習慣的方式，選擇一個入口。
 
-支援 Skill 的 Agent，只需安裝一次。
+**01　使用支援 Skill 的 AI 助手**
 
-**[下載 Skill ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-skill-v1.6.1.zip)**　·　[核對 SHA-256](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/SHA256SUMS.txt)
+[下載 Skill ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/download/relationship-quiz-skill.zip) · [核對 SHA-256](https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/download/SHA256SUMS.txt)
+
+將下列指令交給助手，按宿主支援的方式安裝：
 
 ```text
 請安裝關係自測 Skill：
-https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-skill-v1.6.1.zip
+https://github.com/l1024931152-creator/relationship-quiz-public/releases/latest/download/relationship-quiz-skill.zip
 核對 SHA-256，依宿主支援方式安裝。
-安裝完成後，輸入「開始關係自測」。
+完成後，輸入「開始關係自測」。
 ```
 
-無需 API Key、授權碼或額外執行程式。也可以直接使用 [SKILL.md](skills/relationship-quiz/SKILL.md)，更新由你主動檢查。
+無需 API Key 或授權碼；亦可直接使用 [SKILL.md](skills/relationship-quiz/SKILL.md)。更新由你主動檢查。
 
-### 用一般 AI 對話。
+**02　使用一般 AI 對話**
 
 下載 [手機精簡 TXT](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-ai-v1.6.1.txt) 或 [完整提示詞](關係自測-GPT提示詞.txt)，傳給 AI 後說「開始關係自測」。
 
-### 在網頁獨立作答。
+**03　離線網頁作答**
 
-下載 [完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-v1.6.1.zip)，解壓後開啟 `index.html`。網頁僅支援單人自測，無需連網或額外服務。
+下載 [完整 ZIP](https://github.com/l1024931152-creator/relationship-quiz-public/releases/download/v1.6.1/relationship-quiz-v1.6.1.zip)，解壓後開啟 `index.html`。只支援單人自測，不需連網或額外服務。
 
 ---
 
@@ -43,49 +45,48 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/downloa
 
 每次只答一題。可以跳過、改答或重來。
 
-| 面向 | 回顧的內容 |
-| --- | --- |
-| 親密接觸以外的吸引力 | 拿開身體吸引，看見其他喜歡 |
-| 精神與情緒契合 | 交流、理解與支持 |
-| 日常生活與成長 | 相處、分工與共同成長 |
-| 放下過往投入後的意願 | 不以歷史投入代替現在的選擇 |
-| 長期相處意願 | 對未來相處的感受 |
+- **親密接觸以外的吸引力** · 拿開身體吸引，看見其他喜歡。
+- **精神與情緒契合** · 交流、理解與支持。
+- **日常生活與成長** · 相處、分工與共同成長。
+- **放下過往投入後的意願** · 不以歷史投入代替現在的選擇。
+- **長期相處意願** · 對未來相處的感受。
 
 **不只有答案，還有脈絡。** 重要答案可核對反例、合理解釋與公開研究依據；沒有證據的部分保留未知。
 
-**隱私，由你掌握。** 個人化需本人同意。網頁不連接 AI；雙人模式建議各自在私人對話作答，只分享本人核准的摘要。AI 宿主的答案隔離實機驗收尚未完成。
+**隱私，由你掌握。** 個人化需本人同意；分享預設不包含私人內容。
 
----
+<details>
+<summary>了解作答方式與解讀範例</summary>
 
-## 作答與互動
+### 作答與互動
 
 - 開場可選單人、雙人各自作答或獨立擇偶。已指定「單人標準」就直接從第一題開始。
 - 在助手能提供互動元件時，按選項作答即可。背景、追問和改答也使用選項。若一次只能顯示少量選項，先選一組，再選具體答案。
 - 在 D 選項下方的「自訂回答」文字框直接填寫，或點原生「其他」在同一張卡內展開。輸入時不會把按鍵名稱當成答案。可選擇對應的固定答案，或只保留文字。只留文字計入作答進度，不計分。取消不會清掉舊答案。報告後可用「自訂輸出」指定想深入的部分。
 - 實際欄位由接收端 AI 提供。若無法在原題卡內輸入，請直接在聊天欄輸入內容，省去先傳送「自訂回答」的步驟。純文字助手也可回數字 1–4 選 A–D、0 跳過、8 上一題或 9 更多。
 
-## 如何解讀回答
+### 如何解讀回答
 
 **先看具體的選擇，再讀各組趨勢。** 例如最後五題同樣得到 12/15，仍可能有不同的重點。
 
-| 第 21 至 25 題 | 值得核對的回答 | 可以回想的事 |
-| --- | --- | --- |
-| A、A、A、D、A | 願意再次選擇對方，同時完全不信任對方會守約。 | 最近有哪些守約或失約的事影響了信任？ |
-| A、A、A、A、D | 非常信任對方會守約，重新選擇卻不會選對方。 | 重新選擇和維持現狀的差別在哪裡？ |
+- **A、A、A、D、A**：願意再次選擇對方，同時完全不信任對方會守約。最近有哪些守約或失約的事影響了信任？
+- **A、A、A、A、D**：非常信任對方會守約，重新選擇卻不會選對方。重新選擇和維持現狀的差別在哪裡？
 
 - Q1、8、9、12、14、15、16、17、21、22、23、24、25 選 C 或 D 時，個人結果會保留該題的原意。其餘題目仍可在「檢視或修改答案」中逐題查看。提示不扣分，也不代表已觸及個人底線。
 - 網頁可展開核對問題，選擇是否想到相反例子。這些補充不會改分。修改相關回答後，舊的核對記錄會清除。對話版會整理支持與不支持原判斷的資料，必要時再追問。資料不足時保留未知。
 - Q19 只記錄最捨不得的事。四個選項不排名，回答會計入作答進度，但不影響任何分數。
 
+</details>
+
+---
+
 ## 五組計分
 
-| 面向 | 計分題 | 全部回答時的滿分 |
-| --- | --- | ---: |
-| 親密接觸以外的吸引力 | Q1–5 | 15 |
-| 精神與情緒契合 | Q6–10 | 15 |
-| 日常生活與成長 | Q11–15 | 15 |
-| 放下過往投入後的意願 | Q16、17、18、20 | 12 |
-| 長期相處意願 | Q21–25 | 15 |
+- 親密接觸以外的吸引力：Q1–5，滿分 15。
+- 精神與情緒契合：Q6–10，滿分 15。
+- 日常生活與成長：Q11–15，滿分 15。
+- 放下過往投入後的意願：Q16、17、18、20，滿分 12。
+- 長期相處意願：Q21–25，滿分 15。
 
 計分題的 A、B、C、D 分別為 3、2、1、0 分。每組滿分為有效計分題數乘以 3。跳過不扣分。少於 3 道有效計分題時顯示「資料不足」。平均低於 1.3 為「較多顧慮」，達 1.3 而低於 2.3 為「混合或待協調」，達 2.3 為「較正向」。
 
@@ -99,13 +100,20 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/downloa
 
 ## 版本與驗證
 
+**V1.6.1 · 正式版**　｜　41/41 自動測試通過　｜　[MIT 授權](LICENSE)
+
+[探索 V1.7 預覽](https://github.com/l1024931152-creator/relationship-quiz-public/releases/tag/v1.7.0-preview.1)（非正式）
+
+<details>
+<summary>查看版本變更與驗證範圍</summary>
+
 ### V1.6 歷史更新
 
 - 網頁與 AI 對話版均新增可選的「研究依據」：14 筆固定公開學術來源及 25 題解讀界線，預設不展示；本人選題後最多兩筆，標示支持的概念、適用程度、來源識別碼、限制及核實狀態，缺乏證據則如實提示。
 - 私人報告依「原回答或事件 → 其他合理解釋 → 已知／未知」呈現。研究不參與計分，不代替安全處理，不推定個人動機或未來結果。
 - 網頁仍是無網路依賴的單人自測；原題庫、分組、分值、門檻、AI 提交防重與隱私規則保持不變。無臨床量表效度主張。
 
-**V1.6 歷史驗證範圍**：建構同步與 30 項 Node.js 自動化測試通過，包括 15,625 種計分組合及 75 次研究輸出順序檢查。真實 Chromium 行動端、ChatGPT／Muse 原生對話元件與雙人私密路由尚需實機驗收；測試案例見 tests/conversations.md。可在已有 Playwright 與 Chromium 的環境執行 `CHROMIUM=/path/to/chromium node tests/browser-smoke.cjs`，無須額外依賴即可執行常規建構與單元測試。歷史 ZIP 不代表 V1.6；最新轉發 TXT 用建構腳本產生。
+**V1.6 歷史驗證範圍**：30 項 Node.js 自動化測試通過，包括 15,625 種計分組合及 75 次研究輸出順序檢查。真實 Chromium 行動端、ChatGPT／Muse 原生對話元件與雙人私密路由尚需實機驗收。
 
 ### V1.6.1 小修版
 
@@ -115,8 +123,14 @@ https://github.com/l1024931152-creator/relationship-quiz-public/releases/downloa
 - Node.js 41 項回歸測試（含 15,625 計分組合）及建構同步通過。真實 iPhone/Safari、輔助技術、原生宿主及雙人路由仍待驗收；這些測試不是實機證據。
 - [歷史存檔](archive/README.md) 內的 ZIP 不是現行版本；本版發行包以檔名 v1.6.1 為準。V1.7 預覽功能另行維護，不包含在此正式版。
 
+</details>
+
 [完整版本紀錄與公開研究依據](DEVELOPMENT.md)
 
 ## 授權
 
 本專案採 [MIT License](LICENSE)。原有版本標籤與發行資產為歷史快照，不因本次文件整理而重新發布。
+
+---
+
+準備好了？[選擇你的使用方式](#開始使用)，從第一題開始。
